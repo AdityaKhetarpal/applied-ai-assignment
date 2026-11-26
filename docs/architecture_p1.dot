@@ -1,0 +1,29 @@
+digraph P1 {
+  rankdir=TB; nodesep=0.3; ranksep=0.3;
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F4E79", fontname="Helvetica", fontsize=11];
+  edge [color="#1F4E79", fontname="Helvetica", fontsize=9];
+  subgraph cluster_ing { label="Ingestion  (python -m rag.cli ingest  /  POST /ingest)"; fontname="Helvetica-Bold"; fontsize=11; color="#9AA4AF"; style=dashed;
+    src [label="Corpus folder\nPDF (pypdf) · HTML (BeautifulSoup)\nMD (regex clean-up)"];
+    chk [label="Idempotency check\ndoc_hash + chunk_cfg\nunchanged → skip"];
+    chunk [label="Sentence-aware chunker\n500 tokens / 75 overlap\n(bge tokenizer, char offsets kept)"];
+    emb1 [label="Embed passages\nBAAI/bge-small-en-v1.5\n384-d, L2-normalised"];
+    lance [label="LanceDB table (on disk)\nvector + metadata:\ndoc_id, doc_type, topic, page,\nchar_start/end, doc_hash\nmerge_insert on chunk_id", fillcolor="#D5E2EE"];
+    src -> chk -> chunk -> emb1 -> lance;
+  }
+  subgraph cluster_q { label="Query  (POST /query  ·  rag.cli query)"; fontname="Helvetica-Bold"; fontsize=11; color="#9AA4AF"; style=dashed;
+    q [label="Question\n+ k + metadata filter\n(doc_type / topic / doc_id)"];
+    emb2 [label="Embed query\n(bge instruction prefix)"];
+    search [label="Top-k cosine search\nprefilter WHERE ...", fillcolor="#D5E2EE"];
+    gate [label="top-1 score ≥ MIN_SCORE?", shape=diamond, fillcolor="#FFF4D6"];
+    llm [label="Grounded prompt\nnumbered passages [1..k]\nQwen3.8-27B (Groq)"];
+    noans [label="Model said NO_ANSWER?", shape=diamond, fillcolor="#FFF4D6"];
+    cite [label="Parse + validate citations\n→ answer with [n] → chunk/doc/page", fillcolor="#E3F1E3"];
+    refuse [label="Refusal:\n\"couldn't find the answer\"\n(no LLM call on gate)", fillcolor="#F8E1E1"];
+    logq [label="Per-query log (JSON line)\nlatency per stage, n_chunks,\ntokens, refusal reason", shape=note, fillcolor="#FFFFFF"];
+    q -> emb2 -> search -> gate;
+    gate -> llm [label="yes"]; gate -> refuse [label="no"];
+    llm -> noans; noans -> refuse [label="yes"]; noans -> cite [label="no"];
+    cite -> logq [style=dotted]; refuse -> logq [style=dotted];
+  }
+  lance -> search [style=dashed, label="same table"];
+}

@@ -1,0 +1,20 @@
+digraph P2 {
+  rankdir=TB; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F4E79", fontname="Helvetica", fontsize=11];
+  edge [color="#1F4E79", fontname="Helvetica", fontsize=9];
+  suite [label="Test suite (YAML / JSON)\n{id, input, system_prompt, model_output?, expected_output?, criteria?}\nload + schema validation (suite.py)"];
+  gen [label="Generator (only if model_output missing)\nQwen3.8-27B · config v1 / v2\nGEN_* env vars"];
+  build [label="Judging-prompt construction (prompts.py)\nanchored 5-criterion rubric · reference answer · length rule\nevidence quote before every score · calibration examples (pointwise)", fillcolor="#E3F1E3"];
+  swap [label="Position-bias mitigation\nrun pair in BOTH orders (x as A, then y as A)", fillcolor="#FFF4D6"];
+  call [label="Judge call: GPT-OSS-120B (OpenAI family ≠ generator)\nJUDGE_* env vars · temperature 0", fillcolor="#D5E2EE"];
+  log [label="Audit log logs/llm_calls.jsonl\nfull prompt + raw response + tokens\n(= replay cache)", shape=note, fillcolor="#FFFFFF"];
+  parse [label="Structured-verdict parse (jsonparse.py)\nclean → repair (fences, commas, quotes, truncation)\n→ schema check", fillcolor="#FFF4D6"];
+  reask [label="Re-ask once with the bad reply\nstill invalid → verdict marked INVALID\n(excluded + counted, never guessed)", fillcolor="#F8E1E1"];
+  agg [label="Per-case verdict\noverall + PASS computed in code (weights, hard gates)\npairwise: map back to x/y, agreement required (else tie)"];
+  rep [label="Suite report\npass rate · mean scores · win rate · flip rate\nA/B winner (sign test + bootstrap CI) · token/call usage", fillcolor="#D5E2EE"];
+  suite -> gen [label="no output"]; suite -> build [label="has output"]; gen -> build;
+  build -> swap [label="pairwise"]; build -> call [label="pointwise"]; swap -> call;
+  call -> log [style=dotted]; call -> parse;
+  parse -> agg [label="valid"]; parse -> reask [label="malformed"]; reask -> agg [label="valid on retry"];
+  agg -> rep;
+}
