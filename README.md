@@ -28,7 +28,7 @@ tests/             offline unit tests (no API key, no model download)
 ## Quick start (about 5 minutes)
 
 ```bash
-git clone https://github.com/AdityaKhetarpal/applied-ai-takehome.git && cd applied-ai-takehome
+git clone https://github.com/AdityaKhetarpal/applied-ai-assignment.git && cd applied-ai-assignment
 python -m venv .venv && source .venv/bin/activate      # optional
 pip install -r requirements.txt
 cp .env.example .env                                    # add GROQ_API_KEY for live calls (optional)
