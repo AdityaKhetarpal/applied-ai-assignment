@@ -1,0 +1,29 @@
+{
+  "min_score": 0.6,
+  "rows": [
+    {
+      "question": "What does HTTP 404 mean?",
+      "top1_score": 0.54782,
+      "top1_doc": "beir_readme",
+      "refused_by_gate": true
+    },
+    {
+      "question": "What is the capital of France?",
+      "top1_score": 0.59742,
+      "top1_doc": "sentence_transformers_readme",
+      "refused_by_gate": true
+    },
+    {
+      "question": "What is a good recipe for chocolate cake?",
+      "top1_score": 0.49194,
+      "top1_doc": "colbert_readme",
+      "refused_by_gate": true
+    },
+    {
+      "question": "Who won the 2022 football World Cup?",
+      "top1_score": 0.55533,
+      "top1_doc": "colbert_readme",
+      "refused_by_gate": true
+    }
+  ]
+}

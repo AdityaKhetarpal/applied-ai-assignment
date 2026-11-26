@@ -1,0 +1,158 @@
+{
+  "assumptions": {
+    "region": "AWS us-east-1, on-demand, no reserved/savings-plan discount",
+    "embedding_dim": 384,
+    "bytes_per_dim": 4,
+    "id_bytes": 32,
+    "queries_per_month": 100000,
+    "monthly_churn_fraction": 0.1,
+    "lancedb_instance_by_scale": {
+      "100000": [
+        "t4g.medium (2 vCPU, 4 GiB)",
+        0.0336
+      ],
+      "1000000": [
+        "r7g.medium (1 vCPU, 8 GiB)",
+        0.0536
+      ],
+      "10000000": [
+        "r7g.large (2 vCPU, 16 GiB)",
+        0.1071
+      ]
+    },
+    "ebs_gp3_per_gb_month": 0.08,
+    "ebs_provision_factor": 2.0,
+    "ebs_min_gb": 20,
+    "s3_backup_per_gb_month": 0.023,
+    "pinecone_storage_per_gb_month": 0.33,
+    "pinecone_read_unit_per_million": 16.0,
+    "pinecone_write_unit_per_million": 4.0,
+    "pinecone_min_ru_per_query": 0.25,
+    "pinecone_standard_monthly_minimum": 50.0,
+    "pinecone_pod_p1x1_per_hour": 0.111,
+    "pinecone_p1_capacity_768d": 1000000,
+    "sources": {
+      "pinecone_serverless_rates": "https://www.pinecone.io/pricing/ ($0.33/GB/mo storage; Standard $16/M RU, $4/M WU, $50/mo minimum)",
+      "pinecone_metering": "https://docs.pinecone.io/guides/manage-cost/understanding-cost (1 RU per GB namespace, min 0.25; 1 WU per KB upserted)",
+      "pinecone_pods": "https://www.pinecone.io/pricing/pods/ (p1.x1 $0.111/h; ~1M 768-d vectors per pod; pods closed to new customers since Aug 2025)",
+      "aws_ec2": "on-demand us-east-1: t4g.medium $0.0336/h, r7g.medium $0.0536/h, r7g.large $0.1071/h",
+      "aws_ebs_s3": "EBS gp3 $0.08/GB-month; S3 Standard $0.023/GB-month (us-east-1)"
+    }
+  },
+  "record_size": {
+    "text_bytes": 1302,
+    "metadata_bytes": 181,
+    "source": "measured on 377 chunks"
+  },
+  "rows": [
+    {
+      "vectors": 100000,
+      "record_bytes": 3051,
+      "data_gb": 0.305,
+      "lancedb": {
+        "instance": "t4g.medium (2 vCPU, 4 GiB)",
+        "compute": 24.53,
+        "ebs_gb": 20,
+        "ebs": 1.6,
+        "s3_backup": 0.01,
+        "total": 26.14,
+        "incremental_if_embedded_in_existing_api_host": 1.61
+      },
+      "pinecone_serverless": {
+        "storage": 0.1,
+        "read_units": 30510,
+        "reads": 0.49,
+        "write_units": 40000,
+        "writes": 0.16,
+        "usage": 0.75,
+        "total_with_minimum": 50.0
+      },
+      "pinecone_pods_legacy": {
+        "pods_p1x1": 1,
+        "total": 81.03
+      },
+      "savings_vs_serverless": 23.86,
+      "savings_vs_pods": 54.89
+    },
+    {
+      "vectors": 1000000,
+      "record_bytes": 3051,
+      "data_gb": 3.051,
+      "lancedb": {
+        "instance": "r7g.medium (1 vCPU, 8 GiB)",
+        "compute": 39.13,
+        "ebs_gb": 20,
+        "ebs": 1.6,
+        "s3_backup": 0.07,
+        "total": 40.8,
+        "incremental_if_embedded_in_existing_api_host": 1.67
+      },
+      "pinecone_serverless": {
+        "storage": 1.01,
+        "read_units": 305100,
+        "reads": 4.88,
+        "write_units": 400000,
+        "writes": 1.6,
+        "usage": 7.49,
+        "total_with_minimum": 50.0
+      },
+      "pinecone_pods_legacy": {
+        "pods_p1x1": 1,
+        "total": 81.03
+      },
+      "savings_vs_serverless": 9.2,
+      "savings_vs_pods": 40.23
+    },
+    {
+      "vectors": 10000000,
+      "record_bytes": 3051,
+      "data_gb": 30.51,
+      "lancedb": {
+        "instance": "r7g.large (2 vCPU, 16 GiB)",
+        "compute": 78.18,
+        "ebs_gb": 62,
+        "ebs": 4.96,
+        "s3_backup": 0.7,
+        "total": 83.84,
+        "incremental_if_embedded_in_existing_api_host": 5.66
+      },
+      "pinecone_serverless": {
+        "storage": 10.07,
+        "read_units": 3051000,
+        "reads": 48.82,
+        "write_units": 4000000,
+        "writes": 16.0,
+        "usage": 74.88,
+        "total_with_minimum": 74.88
+      },
+      "pinecone_pods_legacy": {
+        "pods_p1x1": 5,
+        "total": 405.15
+      },
+      "savings_vs_serverless": -8.96,
+      "savings_vs_pods": 321.31
+    }
+  ],
+  "query_volume_sensitivity_10M": [
+    {
+      "queries_per_month": 10000,
+      "lancedb": 83.84,
+      "pinecone_serverless": 50.0
+    },
+    {
+      "queries_per_month": 100000,
+      "lancedb": 83.84,
+      "pinecone_serverless": 74.88
+    },
+    {
+      "queries_per_month": 1000000,
+      "lancedb": 83.84,
+      "pinecone_serverless": 514.23
+    },
+    {
+      "queries_per_month": 10000000,
+      "lancedb": 83.84,
+      "pinecone_serverless": 4907.67
+    }
+  ]
+}

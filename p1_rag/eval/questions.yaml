@@ -1,0 +1,156 @@
+# Fixed evaluation set: 28 questions = 25 answerable + 3 unanswerable.
+#
+# Relevance is labelled by EVIDENCE SPAN, not by chunk id:
+#   evidence = exact quote(s) copied from the source document. A retrieved chunk counts as
+#   relevant if its character span covers >= 50% of an evidence span (see eval/metrics.py).
+#   This keeps the labels valid for ANY chunk size / overlap, which is what makes the
+#   chunking sweep possible. Matching ignores case, whitespace and markdown emphasis (* _ `).
+# gold_answer = short reference answer used for EM / F1.
+# Unanswerable questions are deliberate near-misses: the corpus talks about the subject
+# (LanceDB Enterprise, DeepSeek-R1 training, Chroma) but never states the asked fact.
+questions:
+  # ---------------- PDF: DeepSeek-R1 ----------------
+  - id: q01
+    question: Which reinforcement learning algorithm was used to train DeepSeek-R1-Zero, and what component does it drop to save training cost?
+    gold_answer: GRPO, which drops the critic model
+    evidence:
+      - {doc_id: deepseek_r1, quote: "Group Relative Policy Optimization (GRPO) (Shao et al., 2024), which foregoes the critic model"}
+  - id: q02
+    question: What two kinds of rewards make up the rule-based reward system used to train DeepSeek-R1-Zero?
+    gold_answer: accuracy rewards and format rewards
+    evidence:
+      - {doc_id: deepseek_r1, quote: "we adopt a rule-based reward system that mainly consists of two types of rewards"}
+  - id: q03
+    question: What Pass@1 score does DeepSeek-R1 achieve on AIME 2024?
+    gold_answer: 79.8%
+    evidence:
+      - {doc_id: deepseek_r1, quote: "DeepSeek-R1 achieves a score of 79.8% Pass@1 on AIME 2024"}
+  - id: q04
+    question: Why did the DeepSeek team avoid using a neural reward model when training DeepSeek-R1-Zero?
+    gold_answer: it may suffer from reward hacking and retraining it needs extra resources
+    evidence:
+      - {doc_id: deepseek_r1, quote: "the neural reward model may suffer from reward hacking in the large-scale reinforcement learning process"}
+  # ---------------- PDF: Qwen3 ----------------
+  - id: q05
+    question: How many tokens was Qwen3 pre-trained on, and how many languages and dialects does it cover?
+    gold_answer: 36 trillion tokens covering 119 languages and dialects
+    evidence:
+      - {doc_id: qwen3_report, quote: "pre-trained on 36 trillion tokens covering up to 119 languages and dialects"}
+  - id: q06
+    question: How many total and activated parameters does Qwen3-235B-A22B have?
+    gold_answer: 235 billion total and 22 billion activated per token
+    evidence:
+      - {doc_id: qwen3_report, quote: "a total of 235 billion parameters and 22 billion activated ones per token"}
+  - id: q07
+    question: How many experts do the Qwen3 MoE models have in total, and how many are activated per token?
+    gold_answer: 128 experts with 8 activated per token
+    evidence:
+      - {doc_id: qwen3_report, quote: "Qwen3 MoE models have 128 total experts with 8 activated experts per token"}
+  - id: q08
+    question: What change did Qwen3 make to the attention mechanism compared with Qwen2 to keep training stable?
+    gold_answer: it removed QKV-bias and introduced QK-Norm
+    evidence:
+      - {doc_id: qwen3_report, quote: "we remove QKV-bias used in Qwen2 (Yang et al., 2024a) and introduce QK-Norm"}
+  # ---------------- HTML: Distill ----------------
+  - id: q09
+    question: According to the Distill article on momentum, by what factor can momentum increase the step size before gradient descent diverges?
+    gold_answer: a factor of 2
+    evidence:
+      - {doc_id: distill_momentum, quote: "Momentum allows us to crank up the step-size up by a factor of 2 before diverging"}
+  - id: q10
+    question: In a Neural Turing Machine, how does the RNN read from its memory?
+    gold_answer: it outputs an attention distribution over memory positions and reads a weighted sum
+    evidence:
+      - {doc_id: distill_augmented_rnns, quote: "the result of the read operation is a weighted sum"}
+  - id: q11
+    question: What are the three general types of prediction tasks on graphs?
+    gold_answer: graph-level, node-level and edge-level
+    evidence:
+      - {doc_id: distill_gnn_intro, quote: "There are three general types of prediction tasks on graphs: graph-level, node-level, and edge-level"}
+  - id: q12
+    question: What is an acquisition function in Bayesian optimization?
+    gold_answer: a heuristic for how desirable it is to evaluate a point based on the present model
+    evidence:
+      - {doc_id: distill_bayes_opt, quote: "Acquisition functions are heuristics for how desirable it is to evaluate a point, based on our present model"}
+  - id: q13
+    question: What does Expected Improvement take into account that Probability of Improvement ignores?
+    gold_answer: how much improvement is possible, not just how likely it is
+    evidence:
+      - {doc_id: distill_bayes_opt, quote: "Probability of improvement only looked at how likely is an improvement, but, did not consider how much we can improve"}
+  # ---------------- Markdown: vector stores ----------------
+  - id: q14
+    question: What is the maximum number of dimensions supported by pgvector's vector type and by its halfvec type?
+    gold_answer: vector up to 2,000 dimensions and halfvec up to 4,000 dimensions
+    evidence:
+      - {doc_id: pgvector_readme, quote: "vector - up to 2,000 dimensions"}
+      - {doc_id: pgvector_readme, quote: "halfvec - up to 4,000 dimensions"}
+  - id: q15
+    question: In pgvector, how does an HNSW index compare with IVFFlat?
+    gold_answer: better speed-recall tradeoff but slower build times and more memory, and no training step
+    evidence:
+      - {doc_id: pgvector_readme, quote: "It has better query performance than IVFFlat (in terms of speed-recall tradeoff), but has slower build times and uses more memory"}
+  - id: q16
+    question: What programming language is Qdrant written in?
+    gold_answer: Rust
+    evidence:
+      - {doc_id: qdrant_readme, quote: "Qdrant is written in Rust"}
+  - id: q17
+    question: Who implemented the GPU version of Faiss?
+    gold_answer: Jeff Johnson
+    evidence:
+      - {doc_id: faiss_readme, quote: "Jeff Johnson implemented all of the GPU Faiss"}
+  - id: q18
+    question: How much faster than Parquet does the Lance format claim to be for random access?
+    gold_answer: 100x faster
+    evidence:
+      - {doc_id: lance_readme, quote: "100x faster than Parquet or Iceberg for random access"}
+  - id: q19
+    question: How many functions does Chroma's core API have?
+    gold_answer: "4"
+    evidence:
+      - {doc_id: chroma_readme, quote: "The core API is only 4 functions"}
+  # ---------------- Markdown: embeddings / retrieval ----------------
+  - id: q20
+    question: How many pre-trained Sentence Transformers models are available on Hugging Face?
+    gold_answer: over 15,000
+    evidence:
+      - {doc_id: sentence_transformers_readme, quote: "over 15,000 pre-trained Sentence Transformers models are available"}
+  - id: q21
+    question: What do the three Ms in BGE-M3 stand for?
+    gold_answer: Multi-Linguality, Multi-Granularity and Multi-Functionality
+    evidence:
+      - {doc_id: flagembedding_readme, quote: "M3 stands for Multi-linguality (100+ languages), Multi-granularities (input length up to 8192), Multi-Functionality"}
+  - id: q22
+    question: How does ColBERT match passages to a query at search time?
+    gold_answer: late interaction between token-level embedding matrices using MaxSim operators
+    evidence:
+      - {doc_id: colbert_readme, quote: "efficiently finds passages that contextually match the query using scalable vector-similarity (MaxSim) operators"}
+  - id: q23
+    question: Which retrieval metrics can BEIR evaluate a model with?
+    gold_answer: NDCG@k, MAP@k, Recall@k and Precision@k
+    evidence:
+      - {doc_id: beir_readme, quote: "Evaluate your model with NDCG@k, MAP@K, Recall@K and Precision@K"}
+  # ---------------- Markdown: LLM evaluation ----------------
+  - id: q24
+    question: In MT-bench single-answer grading, on what scale does GPT-4 score each answer?
+    gold_answer: a scale of 10
+    evidence:
+      - {doc_id: fastchat_llm_judge_readme, quote: "For each turn, GPT-4 will give a score on a scale of 10"}
+  - id: q25
+    question: How is the OpenAI Evals registry of eval data stored?
+    gold_answer: using Git-LFS
+    evidence:
+      - {doc_id: openai_evals_readme, quote: "Our evals registry is stored using Git-LFS"}
+  # ---------------- Unanswerable (near-miss) ----------------
+  - id: u01
+    question: What is the monthly price of LanceDB Enterprise?
+    gold_answer: null
+    evidence: []
+  - id: u02
+    question: How many H800 GPUs were used to train DeepSeek-R1?
+    gold_answer: null
+    evidence: []
+  - id: u03
+    question: Which company acquired Chroma, and in what year?
+    gold_answer: null
+    evidence: []

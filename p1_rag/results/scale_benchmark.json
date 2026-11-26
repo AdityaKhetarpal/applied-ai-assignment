@@ -1,0 +1,93 @@
+{
+  "dim": 384,
+  "queries": 100,
+  "hardware": "2 vCPU x86_64 (CPU only)",
+  "data": "2000 Gaussian clusters on the unit sphere, noise 0.6; queries = perturbed stored vectors",
+  "rows": [
+    {
+      "vectors": 100000,
+      "load_s": 3.0,
+      "index_build_s": 63.0,
+      "disk_mb": 159.8,
+      "flat_p50_ms": 171.49,
+      "flat_p95_ms": 197.78,
+      "ivfpq": [
+        {
+          "nprobes": 10,
+          "refine_factor": 10,
+          "p50_ms": 6.59,
+          "p95_ms": 7.59,
+          "recall@10_vs_exact": 0.998
+        },
+        {
+          "nprobes": 20,
+          "refine_factor": 10,
+          "p50_ms": 7.86,
+          "p95_ms": 9.36,
+          "recall@10_vs_exact": 0.999
+        },
+        {
+          "nprobes": 50,
+          "refine_factor": 10,
+          "p50_ms": 7.56,
+          "p95_ms": 9.21,
+          "recall@10_vs_exact": 1.0
+        },
+        {
+          "nprobes": 20,
+          "refine_factor": 50,
+          "p50_ms": 11.27,
+          "p95_ms": 14.69,
+          "recall@10_vs_exact": 0.999
+        }
+      ],
+      "ivfpq_params": {
+        "num_partitions": 316,
+        "num_sub_vectors": 48
+      }
+    },
+    {
+      "vectors": 1000000,
+      "load_s": 21.7,
+      "index_build_s": 100.6,
+      "disk_mb": 1594.2,
+      "flat_p50_ms": 1731.32,
+      "flat_p95_ms": 1863.93,
+      "ivfpq": [
+        {
+          "nprobes": 10,
+          "refine_factor": 10,
+          "p50_ms": 6.99,
+          "p95_ms": 8.09,
+          "recall@10_vs_exact": 0.801
+        },
+        {
+          "nprobes": 20,
+          "refine_factor": 10,
+          "p50_ms": 7.77,
+          "p95_ms": 9.54,
+          "recall@10_vs_exact": 0.804
+        },
+        {
+          "nprobes": 50,
+          "refine_factor": 10,
+          "p50_ms": 8.77,
+          "p95_ms": 10.97,
+          "recall@10_vs_exact": 0.804
+        },
+        {
+          "nprobes": 20,
+          "refine_factor": 50,
+          "p50_ms": 11.98,
+          "p95_ms": 15.66,
+          "recall@10_vs_exact": 1.0
+        }
+      ],
+      "ivfpq_params": {
+        "num_partitions": 1000,
+        "num_sub_vectors": 48
+      }
+    }
+  ],
+  "uniform_random_note": "first attempt with uniform random vectors (no structure), 100K: flat p50 167.5 ms, IVF_PQ nprobes=20 p50 7.9 ms but recall@10 0.166 - uniform data has no neighbourhoods, so it was replaced by clustered data"
+}
