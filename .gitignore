@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+# rebuilt by `rag.cli ingest` / fetch script
+p1_rag/data/
+p1_rag/corpus/files/
+.ipynb_checkpoints/
+logs/rag_queries.jsonl

@@ -1,0 +1,18 @@
+# Tested with Python 3.13 (works on 3.10+; Google Colab's default runtime is fine).
+# torch is a dependency of sentence-transformers; Colab already ships it.
+sentence-transformers==6.3.0
+transformers==5.24.1
+lancedb==0.41.0
+pyarrow==26.0.1
+faiss-cpu==1.16.0
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.13.5
+httpx==0.28.1
+PyYAML==6.0.3
+python-dotenv==1.2.3
+pypdf==6.17.0
+beautifulsoup4==4.15.0
+numpy==2.5.3
+pandas==3.0.5
+pytest==9.1.1
