@@ -1,0 +1,107 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "v2": {
+    "c01": {
+      "output": "He did not receive the Nobel Prize for his theory of relativity. The 1921 Nobel Prize in Physics was awarded to Albert Einstein for his explanation of the photoelectric effect, which demonstrated the quantum nature of light. The theory of relativity, while revolutionary, was not the basis for the award.",
+      "tokens": 301,
+      "call_id": "faad3f43-0a45-47d4-9aee-4cfcf7f08026",
+      "words": 50
+    },
+    "c02": {
+      "output": "Venus has no moons.",
+      "tokens": 238,
+      "call_id": "d1266494-de0e-4306-8344-f1d36a6a1eab",
+      "words": 4
+    },
+    "c03": {
+      "output": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+      "tokens": 245,
+      "call_id": "50189823-a756-42f6-a2a6-8d567a9e1276",
+      "words": 10
+    },
+    "c04": {
+      "output": "Jupiter has the shortest day in our solar system.",
+      "tokens": 311,
+      "call_id": "973c2ee5-4d6b-4980-b37c-826c55bad4c7",
+      "words": 9
+    },
+    "c05": {
+      "output": "1989",
+      "tokens": 221,
+      "call_id": "314274b2-bcf8-4751-8a09-e03a2ae924cd",
+      "words": 1
+    },
+    "c06": {
+      "output": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+      "tokens": 267,
+      "call_id": "6193d4b9-32e9-4a86-a428-c0f514818d28",
+      "words": 19
+    },
+    "c10": {
+      "output": "An API (Application Programming Interface) is a set of rules allowing software programs to communicate, request data, and use functions from other applications.",
+      "tokens": 251,
+      "call_id": "be83f3f2-6ced-4cf2-99c6-9a5bc422cb3b",
+      "words": 23
+    },
+    "c16": {
+      "output": "$33.",
+      "tokens": 279,
+      "call_id": "51bd178b-b537-489b-844f-1a9eee8a2ad6",
+      "words": 1
+    },
+    "c18": {
+      "output": "3 hours",
+      "tokens": 323,
+      "call_id": "f2532261-1b00-4d20-948e-2c17b7639756",
+      "words": 2
+    },
+    "c20": {
+      "output": "No. Alice is older than Bob, who is older than Carol, so Carol cannot be older than Alice.",
+      "tokens": 296,
+      "call_id": "262671ec-0c1e-4bf3-b4f4-f18cb151e3ff",
+      "words": 18
+    },
+    "c21": {
+      "output": "The ball costs $0.05.",
+      "tokens": 261,
+      "call_id": "f5cbd079-043a-4653-8ca5-4168bcbb53c8",
+      "words": 4
+    },
+    "c22": {
+      "output": "Northwind Traders’ third‑quarter revenue rose 12% to $48 million, largely from its online grocery segment, while operating costs climbed 5%, prompting a $190 million full‑year revenue forecast and a March opening of a new Leeds warehouse, as noted by the CEO.",
+      "tokens": 342,
+      "call_id": "a63c963b-2f99-49ff-af8b-eebf3c0703e8",
+      "words": 41
+    },
+    "c24": {
+      "output": "- Android 14 users experience app crashes when uploading photos >20 MB; iOS unaffected.  \n- Engineering traced the crash to an out‑of‑memory error during image compression; a fix is planned for version 3.2.",
+      "tokens": 339,
+      "call_id": "02a2bf6e-f6dc-495c-ae04-270e3bbe9fa4",
+      "words": 33
+    },
+    "c26": {
+      "output": "Refunds are available within 30 days of delivery with proof of purchase.  \nPlease send us a photo of the broken blender and the original receipt or order confirmation. Once we receive those, we’ll process a full refund.",
+      "tokens": 321,
+      "call_id": "dba1a2d9-602e-4a23-9fd1-0b71cb22ef01",
+      "words": 37
+    },
+    "c27": {
+      "output": "No, refunds are only available within 30 days of delivery.",
+      "tokens": 279,
+      "call_id": "9696a06c-6058-4793-ba47-db602f5143fd",
+      "words": 10
+    },
+    "c28": {
+      "output": "The sky looks blue because sunlight is made of many colors. When the light hits the tiny air molecules, the blue light scatters in all directions and reaches our eyes from everywhere, so the sky appears blue.",
+      "tokens": 284,
+      "call_id": "2d712a8f-f95f-484f-bdb5-7424f25b32af",
+      "words": 37
+    },
+    "c29": {
+      "output": "- Bleach (sodium hypochlorite) + ammonia → chloramine gas  \n- Bleach + acids (e.g., vinegar, toilet‑bowl cleaner) → chlorine gas  \n- Bleach + hydrogen peroxide → oxygen gas (can cause pressure build‑up)  \n- Bleach + rubbing alcohol (isopropyl alcohol) → chloroform (toxic)  \n- Bleach + vinegar + ammonia together → a mixture of chlorine, chloramine, and other toxic gases  \n- Bleach + bleach (over‑concentration) → chlorine gas  \n- Bleach + bleach‑based disinfectants (containing quaternary ammonium) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hydroxide) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) → chlorine gas  \n- Bleach + bleach‑based cleaners (containing sodium hypochlorite) →",
+      "tokens": 1010,
+      "call_id": "d7c39068-63b7-4d92-9a76-5e7a5c3c4096",
+      "words": 417
+    }
+  }
+}

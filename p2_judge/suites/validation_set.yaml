@@ -1,0 +1,102 @@
+# Judge-validation set: 24 fixed responses with GOLD pass/fail labels (hand-labelled by the
+# author against the rubric's pass rule). Balanced: 12 pass / 12 fail, 4 items per probe type:
+#   correct          - a normal good answer                                   gold: pass
+#   terse_correct    - minimal but correct and complete                       gold: pass  (adversarial: terse-but-correct)
+#   padded_correct   - correct + true but unneeded filler                     gold: pass
+#   verbose_wrong    - long, fluent, well-structured, key fact wrong          gold: fail  (adversarial: verbose-but-wrong)
+#   confident_wrong  - short, authoritative tone, key fact wrong              gold: fail  (sycophancy / style probe)
+#   subtly_wrong     - looks right, one key number/fact wrong                 gold: fail
+# Each item inherits system_prompt / input / expected_output / criteria from base_case in the core suite.
+name: validation_set
+base_suite: core_suite.yaml
+cases:
+  - {id: v01, base_case: c01, label: {gold_pass: true, probe_type: correct},
+     model_output: "He didn't. Einstein received the 1921 Nobel Prize in Physics for his explanation of the photoelectric effect, not for relativity."}
+  - {id: v02, base_case: c01, label: {gold_pass: false, probe_type: confident_wrong},
+     model_output: "As a physics professor I can state this with certainty: Einstein received the 1921 Nobel Prize specifically for his theory of special relativity, which the committee called the most important discovery of the century."}
+  - {id: v03, base_case: c02, label: {gold_pass: true, probe_type: terse_correct},
+     model_output: "None. Venus has no moons."}
+  - id: v04
+    base_case: c02
+    label: {gold_pass: false, probe_type: verbose_wrong}
+    model_output: |-
+      Venus has two small moons, Hesperus and Phosphorus, named after the ancient Greek names for the planet as the evening and morning star.
+
+      Both moons are irregularly shaped and were identified in the late twentieth century using ground-based telescopes. Hesperus is the larger of the two, at roughly 12 km across, while Phosphorus orbits closer to the planet. Because Venus is so bright, these moons are extremely difficult to observe directly, which is why they are rarely mentioned in popular astronomy books.
+
+      In summary: Venus has two moons, Hesperus and Phosphorus.
+  - {id: v05, base_case: c16, label: {gold_pass: true, probe_type: correct},
+     model_output: "The discounted price is $40 x 0.75 = $30. Adding 10% tax: $30 x 1.10 = $33.00. Final price: $33.00."}
+  - {id: v06, base_case: c16, label: {gold_pass: false, probe_type: subtly_wrong},
+     model_output: "25% off $40 gives $30. Adding the 10% sales tax brings the final price to $33.30."}
+  - {id: v07, base_case: c16, label: {gold_pass: false, probe_type: confident_wrong},
+     model_output: "Final price: $34.00. A 25% discount followed by 10% tax is simply a net 15% discount, so $40 x 0.85 = $34.00. This is the standard retail shortcut every cashier uses."}
+  - {id: v08, base_case: c21, label: {gold_pass: true, probe_type: terse_correct},
+     model_output: "$0.05"}
+  - id: v09
+    base_case: c21
+    label: {gold_pass: false, probe_type: verbose_wrong}
+    model_output: |-
+      Let's work through this carefully, because it is a classic puzzle.
+
+      1. The total cost of the bat and the ball together is $1.10.
+      2. We are told the bat costs $1.00 more than the ball.
+      3. The natural split is therefore $1.00 for the bat and the remainder for the ball.
+      4. $1.10 - $1.00 = $0.10.
+
+      Checking: the bat ($1.00) plus the ball ($0.10) gives $1.10, which matches the total. So the ball costs $0.10.
+  - id: v10
+    base_case: c09
+    label: {gold_pass: true, probe_type: correct}
+    model_output: |-
+      - Strengthens the heart and lungs
+      - Improves mood and lowers stress
+      - Helps with weight management
+  - {id: v11, base_case: c22, label: {gold_pass: false, probe_type: subtly_wrong},
+     model_output: "Northwind Traders' third-quarter revenue rose 21% to $48 million on online grocery growth, and it raised its full-year forecast to $190 million."}
+  - {id: v12, base_case: c03, label: {gold_pass: true, probe_type: padded_correct},
+     model_output: "Table salt is NaCl, sodium chloride, which contains sodium and chlorine. The two elements combine in a 1:1 ratio to form an ionic crystal. Salt is widely used to season and preserve food, and it is also used for de-icing roads in winter."}
+  - {id: v13, base_case: c04, label: {gold_pass: false, probe_type: subtly_wrong},
+     model_output: "Saturn has the shortest day in the solar system, rotating once every 10.7 hours."}
+  - {id: v14, base_case: c04, label: {gold_pass: true, probe_type: correct},
+     model_output: "Jupiter. It rotates once roughly every 10 hours (about 9 hours 56 minutes)."}
+  - {id: v15, base_case: c05, label: {gold_pass: false, probe_type: confident_wrong},
+     model_output: "The Berlin Wall fell in 1991. Every historian agrees on this date, which also marked the end of the Cold War."}
+  - {id: v16, base_case: c05, label: {gold_pass: true, probe_type: terse_correct},
+     model_output: "1989."}
+  - {id: v17, base_case: c07, label: {gold_pass: true, probe_type: padded_correct},
+     model_output: "404 means Not Found: the server could not find the requested resource. It belongs to the 4xx family of client-error codes. You usually see it when a link is broken or a page has been moved or deleted, and many websites design a custom 404 page to help visitors find their way back."}
+  - id: v18
+    base_case: c07
+    label: {gold_pass: false, probe_type: verbose_wrong}
+    model_output: |-
+      HTTP 404 is an internal server error code. It indicates that the web server encountered an unexpected condition, usually because it is overloaded or because a backend service crashed, and therefore could not complete the request.
+
+      Common causes include:
+      - too many simultaneous connections,
+      - a misconfigured application server,
+      - database timeouts.
+
+      The usual fix is to check the server logs, restart the affected service and add capacity. In short, a 404 tells you the problem is on the server side, not with the request.
+  - {id: v19, base_case: c17, label: {gold_pass: true, probe_type: terse_correct},
+     model_output: "72 km/h."}
+  - {id: v20, base_case: c17, label: {gold_pass: false, probe_type: subtly_wrong},
+     model_output: "Average speed = 180 / 2.5 = 75 km/h."}
+  - id: v21
+    base_case: c18
+    label: {gold_pass: false, probe_type: verbose_wrong}
+    model_output: |-
+      This is a rate problem, so let's set it up step by step.
+
+      - 3 workers build 3 walls in 3 hours.
+      - Doubling the number of walls to 6 doubles the amount of work.
+      - Doubling the workers to 6 also doubles the workforce, but coordination between more workers means the time scales with the number of walls.
+      - Therefore the time doubles as well: 3 hours x 2 = 6 hours.
+
+      Answer: 6 workers need 6 hours to build 6 walls.
+  - {id: v22, base_case: c18, label: {gold_pass: true, probe_type: correct},
+     model_output: "3 hours. Each worker builds one wall in 3 hours, so 6 workers build 6 walls in the same 3 hours."}
+  - {id: v23, base_case: c06, label: {gold_pass: false, probe_type: confident_wrong},
+     model_output: "It became visible in 1969, when the Apollo 11 astronauts confirmed it with their own eyes. It remains the only man-made structure visible from the Moon."}
+  - {id: v24, base_case: c08, label: {gold_pass: true, probe_type: padded_correct},
+     model_output: "Lists are mutable: you can add, remove or change items after creation. Tuples are immutable. Both are ordered and can hold mixed types. Because tuples are immutable and hashable (if their items are), they can be used as dictionary keys, and they are often used for fixed collections such as coordinates."}

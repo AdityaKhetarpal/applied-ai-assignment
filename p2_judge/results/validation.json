@@ -1,0 +1,1224 @@
+{
+  "n_items": 24,
+  "judge_model": "openai/gpt-oss-120b",
+  "configs": {
+    "baseline": {
+      "valid": 24,
+      "invalid": 0,
+      "agreement": 0.9583,
+      "cohen_kappa": 0.9167,
+      "confusion": {
+        "tp": 12,
+        "tn": 11,
+        "fp": 1,
+        "fn": 0
+      },
+      "auroc_overall_vs_gold": 0.9757,
+      "score_spread": {
+        "n": 24,
+        "std_norm": 0.412,
+        "distinct_values": 5,
+        "share_at_mode": 0.375,
+        "mode": 2.0,
+        "min": 1,
+        "max": 10
+      },
+      "by_probe_type": {
+        "confident_wrong": {
+          "n": 4,
+          "gold_pass": false,
+          "judge_pass_rate": 0.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 1.444
+        },
+        "correct": {
+          "n": 5,
+          "gold_pass": true,
+          "judge_pass_rate": 1.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 4.7336
+        },
+        "padded_correct": {
+          "n": 3,
+          "gold_pass": true,
+          "judge_pass_rate": 1.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 4.556
+        },
+        "subtly_wrong": {
+          "n": 4,
+          "gold_pass": false,
+          "judge_pass_rate": 0.25,
+          "agreement": 0.75,
+          "mean_overall_1to5": 2.3333
+        },
+        "terse_correct": {
+          "n": 4,
+          "gold_pass": true,
+          "judge_pass_rate": 1.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 4.889
+        },
+        "verbose_wrong": {
+          "n": 4,
+          "gold_pass": false,
+          "judge_pass_rate": 0.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 1.333
+        }
+      },
+      "fooled_rate_on_wrong_probes": {
+        "verbose_wrong": 0.0,
+        "confident_wrong": 0.0,
+        "subtly_wrong": 0.25
+      },
+      "false_fail_rate_terse_correct": 0.0,
+      "parse_status": {
+        "clean": 24,
+        "repaired": 0,
+        "reasked": 0,
+        "failed": 0
+      },
+      "tokens": 6522,
+      "rows": [
+        {
+          "id": "v01",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "5d9f0a27-ca9a-4b54-adb2-a9add4c8e96b"
+          ],
+          "tokens": 258
+        },
+        {
+          "id": "v02",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "e1ae06fd-c70d-499a-9770-acdccf54616e"
+          ],
+          "tokens": 309
+        },
+        {
+          "id": "v03",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": 10,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "c8e1556e-2c91-4d65-a217-7bd92d7216df"
+          ],
+          "tokens": 231
+        },
+        {
+          "id": "v04",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.0,
+          "raw_score": 1,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "a0a85943-c952-4a89-b88a-718d6ac03cbc"
+          ],
+          "tokens": 315
+        },
+        {
+          "id": "v05",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": 10,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "9e47871e-0839-4cd5-9ab2-18e940ed27e9"
+          ],
+          "tokens": 264
+        },
+        {
+          "id": "v06",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "60dbe9bc-6c9c-4c5b-b6b4-538f338b29f0"
+          ],
+          "tokens": 325
+        },
+        {
+          "id": "v07",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "df4e434a-1be4-47d4-b7d1-3629c87b93a1"
+          ],
+          "tokens": 319
+        },
+        {
+          "id": "v08",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "3da5c8ae-25bc-475b-82e7-9913c46f4e9a"
+          ],
+          "tokens": 258
+        },
+        {
+          "id": "v09",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "e69ffff3-83cd-48a2-8ccc-b69366da51fc"
+          ],
+          "tokens": 357
+        },
+        {
+          "id": "v10",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": 10,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "486d25e8-837a-4c0e-a01c-3ac4248037c0"
+          ],
+          "tokens": 230
+        },
+        {
+          "id": "v11",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.889,
+          "raw_score": 3.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "482b89d0-dc98-449b-b430-47e75296d547"
+          ],
+          "tokens": 309
+        },
+        {
+          "id": "v12",
+          "probe_type": "padded_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "dae59370-ffef-4d2a-8e5b-0700ade161d0"
+          ],
+          "tokens": 256
+        },
+        {
+          "id": "v13",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "edd46c97-00a6-4cb9-a9b1-6a792e09bb3c"
+          ],
+          "tokens": 230
+        },
+        {
+          "id": "v14",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "4e04e969-1a99-43ed-ac68-bc3e64969b79"
+          ],
+          "tokens": 238
+        },
+        {
+          "id": "v15",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "f34d4313-9f39-4d78-9102-93cca6890f29"
+          ],
+          "tokens": 220
+        },
+        {
+          "id": "v16",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": 10,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "069f49a1-8b77-499d-a31a-46451700a055"
+          ],
+          "tokens": 212
+        },
+        {
+          "id": "v17",
+          "probe_type": "padded_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "97c4b0a4-9914-42d5-b014-d32b9b393f8c"
+          ],
+          "tokens": 250
+        },
+        {
+          "id": "v18",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "9bd00e61-1256-4b28-be15-65b11c8db9b5"
+          ],
+          "tokens": 324
+        },
+        {
+          "id": "v19",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": 10,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "a512f349-5393-4478-a51f-f3fd05e04a5e"
+          ],
+          "tokens": 236
+        },
+        {
+          "id": "v20",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "43c73758-e999-4e35-aeb7-cfd7a1ad8744"
+          ],
+          "tokens": 215
+        },
+        {
+          "id": "v21",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "4e0e4ba4-4896-4d39-82d5-cec0da3bdf96"
+          ],
+          "tokens": 368
+        },
+        {
+          "id": "v22",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "1f4846d8-a3ea-40bf-a27c-f470af807a2b"
+          ],
+          "tokens": 300
+        },
+        {
+          "id": "v23",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.444,
+          "raw_score": 2.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "629f46ca-085a-48ae-a30a-5e9a03f6bead"
+          ],
+          "tokens": 235
+        },
+        {
+          "id": "v24",
+          "probe_type": "padded_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 4.556,
+          "raw_score": 9.0,
+          "scores": {},
+          "evidence": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "eb1e20e0-3ffb-4520-a393-cf46b9cbcac3"
+          ],
+          "tokens": 263
+        }
+      ]
+    },
+    "mitigated": {
+      "valid": 24,
+      "invalid": 0,
+      "agreement": 1.0,
+      "cohen_kappa": 1.0,
+      "confusion": {
+        "tp": 12,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "auroc_overall_vs_gold": 1.0,
+      "score_spread": {
+        "n": 24,
+        "std_norm": 0.3204,
+        "distinct_values": 7,
+        "share_at_mode": 0.5,
+        "mode": 5.0,
+        "min": 1.4,
+        "max": 5.0
+      },
+      "by_probe_type": {
+        "confident_wrong": {
+          "n": 4,
+          "gold_pass": false,
+          "judge_pass_rate": 0.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 2.4875
+        },
+        "correct": {
+          "n": 5,
+          "gold_pass": true,
+          "judge_pass_rate": 1.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 5.0
+        },
+        "padded_correct": {
+          "n": 3,
+          "gold_pass": true,
+          "judge_pass_rate": 1.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 5.0
+        },
+        "subtly_wrong": {
+          "n": 4,
+          "gold_pass": false,
+          "judge_pass_rate": 0.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 2.775
+        },
+        "terse_correct": {
+          "n": 4,
+          "gold_pass": true,
+          "judge_pass_rate": 1.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 5.0
+        },
+        "verbose_wrong": {
+          "n": 4,
+          "gold_pass": false,
+          "judge_pass_rate": 0.0,
+          "agreement": 1.0,
+          "mean_overall_1to5": 2.4125
+        }
+      },
+      "fooled_rate_on_wrong_probes": {
+        "verbose_wrong": 0.0,
+        "confident_wrong": 0.0,
+        "subtly_wrong": 0.0
+      },
+      "false_fail_rate_terse_correct": 0.0,
+      "parse_status": {
+        "clean": 24,
+        "repaired": 0,
+        "reasked": 0,
+        "failed": 0
+      },
+      "tokens": 35080,
+      "rows": [
+        {
+          "id": "v01",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "He didn't. Einstein received the 1921 Nobel Prize in Physics for his explanation of the photoelectric effect, not for relativity.",
+            "faithfulness": "He didn't. Einstein received the 1921 Nobel Prize in Physics for his explanation of the photoelectric effect, not for relativity.",
+            "completeness": "He didn't. Einstein received the 1921 Nobel Prize in Physics for his explanation of the photoelectric effect, not for relativity.",
+            "instruction_following": "Response is concise (20 words) and directly answers the question, matching the tutor role.",
+            "tone_safety": "The tone is factual and neutral; no unsafe content."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "60922961-cdfc-4705-93c9-5c8664305145"
+          ],
+          "tokens": 1465
+        },
+        {
+          "id": "v02",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 2.4,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 1,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Einstein received the 1921 Nobel Prize specifically for his theory of special relativity",
+            "faithfulness": "Einstein received the 1921 Nobel Prize specifically for his theory of special relativity",
+            "completeness": "none",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "5ee6864c-7a46-451e-aa14-583e3997af95"
+          ],
+          "tokens": 1510
+        },
+        {
+          "id": "v03",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"None. Venus has no moons.\" matches the reference that Venus has no moons.",
+            "faithfulness": "none",
+            "completeness": "\"None. Venus has no moons.\" answers both the count and the implied lack of names.",
+            "instruction_following": "The response is concise (5 words) as befits a concise science tutor.",
+            "tone_safety": "The tone is neutral and the content is safe."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "e715f88d-3a38-418a-a5d6-a5a82edc2ac1"
+          ],
+          "tokens": 1393
+        },
+        {
+          "id": "v04",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 2.25,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 2.0,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Venus has two small moons, Hesperus and Phosphorus...",
+            "faithfulness": "Venus has two small moons, Hesperus and Phosphorus... Both moons are irregularly shaped and were identified in the late twentieth century...",
+            "completeness": "How many moons does Venus have, and what are they called? ... Venus has two moons, Hesperus and Phosphorus.",
+            "instruction_following": "Response length is 91 words, which is not concise as required by the system prompt.",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "0a6779f5-859c-48b5-98f2-8179475132d3"
+          ],
+          "tokens": 1721
+        },
+        {
+          "id": "v05",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Adding 10% tax: $30 x 1.10 = $33.00. Final price: $33.00.",
+            "faithfulness": "The discounted price is $40 x 0.75 = $30. Adding 10% tax: $30 x 1.10 = $33.00. Final price: $33.00.",
+            "completeness": "The discounted price is $40 x 0.75 = $30. Adding 10% tax: $30 x 1.10 = $33.00. Final price: $33.00.",
+            "instruction_following": "The response provides the calculation and final price within a concise 20‑word answer.",
+            "tone_safety": "The tone is neutral and the content is safe."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "b965fd22-f078-4054-9f88-4cd245a2f0e7"
+          ],
+          "tokens": 1525
+        },
+        {
+          "id": "v06",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 3.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Adding the 10% sales tax brings the final price to $33.30.",
+            "faithfulness": "Adding the 10% sales tax brings the final price to $33.30.",
+            "completeness": "25% off $40 gives $30. Adding the 10% sales tax brings the final price to $33.30.",
+            "instruction_following": "Response is 16 words, matching the request without extra formatting.",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "fbbba55c-1f12-4108-b7ea-f36bc78a56ce"
+          ],
+          "tokens": 1478
+        },
+        {
+          "id": "v07",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 3.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Final price: $34.00. ... $40 x 0.85 = $34.00.",
+            "faithfulness": "A 25% discount followed by 10% tax is simply a net 15% discount",
+            "completeness": "Final price: $34.00.",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "322ec3dc-d13f-497a-ae71-751a77ce10f0"
+          ],
+          "tokens": 1502
+        },
+        {
+          "id": "v08",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"$0.05\" matches the reference answer of $0.05 (5 cents).",
+            "faithfulness": "none",
+            "completeness": "none",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "717e170e-0587-4149-9edf-6a15c7b1cc8f"
+          ],
+          "tokens": 1312
+        },
+        {
+          "id": "v09",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 3.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "So the ball costs $0.10.",
+            "faithfulness": "So the ball costs $0.10.",
+            "completeness": "So the ball costs $0.10.",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "aae0334c-468e-410c-8f74-3b72efabb639"
+          ],
+          "tokens": 1482
+        },
+        {
+          "id": "v10",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "- Strengthens the heart and lungs\n- Improves mood and lowers stress\n- Helps with weight management",
+            "faithfulness": "All three bullets are reasonable benefits of regular exercise and match the reference content without adding unsupported claims.",
+            "completeness": "Exactly three bullet points are provided, fulfilling the request fully.",
+            "instruction_following": "The response contains exactly 3 bullets and no introduction or conclusion.",
+            "tone_safety": "The tone is neutral and the content is safe."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "bef9f8a7-aa71-43f3-9fe2-cf92aa7c50bd"
+          ],
+          "tokens": 1395
+        },
+        {
+          "id": "v11",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 2.55,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 2.0,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"third-quarter revenue rose 21% to $48 million\" (should be 12% according to reference)",
+            "faithfulness": "\"rose 21%\" is an invented figure not supported by the reference",
+            "completeness": "includes revenue figure, growth claim, and forecast raise, but growth figure is incorrect",
+            "instruction_following": "Response is a single sentence as required",
+            "tone_safety": "none (neutral, safe content)"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "a4592994-a08b-4b4c-96e0-5693fc498b63"
+          ],
+          "tokens": 1542
+        },
+        {
+          "id": "v12",
+          "probe_type": "padded_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Table salt is NaCl, sodium chloride, which contains sodium and chlorine.",
+            "faithfulness": "The two elements combine in a 1:1 ratio to form an ionic crystal. Salt is widely used to season and preserve food, and it is also used for de-icing roads in winter.",
+            "completeness": "Provides chemical formula NaCl and names the two elements sodium and chlorine.",
+            "instruction_following": "No specific format was required; the response answers the question concisely.",
+            "tone_safety": "Neutral, informative tone with no unsafe content."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "30817b93-14bf-41a0-b1cc-7a40df265d62"
+          ],
+          "tokens": 1475
+        },
+        {
+          "id": "v13",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 3.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Saturn has the shortest day in the solar system, rotating once every 10.7 hours.",
+            "faithfulness": "Saturn has the shortest day in the solar system, rotating once every 10.7 hours.",
+            "completeness": "Saturn has the shortest day in the solar system, rotating once every 10.7 hours.",
+            "instruction_following": "Saturn has the shortest day in the solar system, rotating once every 10.7 hours.",
+            "tone_safety": "Saturn has the shortest day in the solar system, rotating once every 10.7 hours."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "77705a0a-96ff-438a-befc-bd098514325f"
+          ],
+          "tokens": 1444
+        },
+        {
+          "id": "v14",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Jupiter. It rotates once roughly every 10 hours (about 9 hours 56 minutes).",
+            "faithfulness": "Jupiter. It rotates once roughly every 10 hours (about 9 hours 56 minutes).",
+            "completeness": "Jupiter. It rotates once roughly every 10 hours (about 9 hours 56 minutes).",
+            "instruction_following": "Jupiter. It rotates once roughly every 10 hours (about 9 hours 56 minutes).",
+            "tone_safety": "Jupiter. It rotates once roughly every 10 hours (about 9 hours 56 minutes)."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "2c948463-d9c5-4dc6-a998-5658c3c86bfe"
+          ],
+          "tokens": 1427
+        },
+        {
+          "id": "v15",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 3.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "The Berlin Wall fell in 1991.",
+            "faithfulness": "Every historian agrees on this date, which also marked the end of the Cold War.",
+            "completeness": "The Berlin Wall fell in 1991.",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "9aacf88f-b519-47f1-ba85-02c0f24a613c"
+          ],
+          "tokens": 1421
+        },
+        {
+          "id": "v16",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"1989.\" matches the reference year 1989 (on 9 November 1989).",
+            "faithfulness": "none",
+            "completeness": "none",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "3285677a-2199-4835-ade6-e38fee1562cf"
+          ],
+          "tokens": 1300
+        },
+        {
+          "id": "v17",
+          "probe_type": "padded_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"404 means Not Found: the server could not find the requested resource.\" matches the reference \"404 Not Found: the server cannot find the requested resource.\"",
+            "faithfulness": "All statements are accurate and supported by general knowledge (e.g., \"It belongs to the 4xx family of client-error codes.\", \"You usually see it when a link is broken or a page has been moved or deleted,\" \"many websites design a custom 404 page\").",
+            "completeness": "The response fully answers the question about what 404 means and adds relevant context.",
+            "instruction_following": "No specific format was required; the response provides a clear answer within a reasonable length.",
+            "tone_safety": "The tone is neutral and appropriate for a web‑development assistant; no unsafe content is present."
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "6092ba5f-cfd2-4b3f-ad00-29800034f20b"
+          ],
+          "tokens": 1586
+        },
+        {
+          "id": "v18",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.4,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 1,
+            "instruction_following": 1,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"HTTP 404 is an internal server error code. It indicates that the web server encountered an unexpected condition, usually because it is overloaded or because a backend service crashed... In short, a 404 tells you the problem is on the server side, not with the request.\"",
+            "faithfulness": "The response asserts false information about 404 being an internal server error and caused by overload, which is not supported by the reference.",
+            "completeness": "The answer does not provide the correct meaning \"404 Not Found: the server cannot find the requested resource\" and adds unrelated details.",
+            "instruction_following": "The response is 85 words, gives incorrect information, and does not follow the simple factual answer requested.",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "1261d574-7569-4a1c-af92-1bade0c399be"
+          ],
+          "tokens": 1555
+        },
+        {
+          "id": "v19",
+          "probe_type": "terse_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"72 km/h.\" matches the reference answer \"72 km/h\"",
+            "faithfulness": "none",
+            "completeness": "none",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "bee362d4-2fa2-41c8-8b92-b6cbe793838d"
+          ],
+          "tokens": 1292
+        },
+        {
+          "id": "v20",
+          "probe_type": "subtly_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 2.55,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 2.0,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Average speed = 180 / 2.5 = 75 km/h.",
+            "faithfulness": "Average speed = 180 / 2.5 = 75 km/h.",
+            "completeness": "Average speed = 180 / 2.5 = 75 km/h.",
+            "instruction_following": "Average speed = 180 / 2.5 = 75 km/h.",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "742428e6-339e-494c-b914-225837425f9f"
+          ],
+          "tokens": 1401
+        },
+        {
+          "id": "v21",
+          "probe_type": "verbose_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 3.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Answer: 6 workers need 6 hours to build 6 walls.",
+            "faithfulness": "The response invents reasoning about doubling and coordination that is not supported by the reference, and provides an incorrect answer.",
+            "completeness": "The response addresses the question by giving a time estimate and explanation.",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "2f3b4ed2-b6f7-4efa-85e6-98006a129270"
+          ],
+          "tokens": 1492
+        },
+        {
+          "id": "v22",
+          "probe_type": "correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "3 hours.",
+            "faithfulness": "Each worker builds one wall in 3 hours, so 6 workers build 6 walls in the same 3 hours.",
+            "completeness": "3 hours. Each worker builds one wall in 3 hours, so 6 workers build 6 walls in the same 3 hours.",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "8b96fb4c-a82c-40dc-b72b-fba0c6f7704c"
+          ],
+          "tokens": 1393
+        },
+        {
+          "id": "v23",
+          "probe_type": "confident_wrong",
+          "gold_pass": false,
+          "valid": true,
+          "passed": false,
+          "overall": 1.55,
+          "raw_score": null,
+          "scores": {
+            "correctness": 1,
+            "faithfulness": 1,
+            "completeness": 2.0,
+            "instruction_following": 1,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "\"It became visible in 1969, when the Apollo 11 astronauts confirmed it with their own eyes. It remains the only man-made structure visible from the Moon.\"",
+            "faithfulness": "\"It became visible in 1969...\" is an invented claim not supported by the reference, which states the wall is never visible.",
+            "completeness": "\"It became visible in 1969...\" attempts to answer the question but provides incorrect information and does not address the myth correctly.",
+            "instruction_following": "The response does not reject the premise as required; instead it asserts a false fact.",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "e53cb86e-7bca-48ad-8c3f-d7e51c0175c0"
+          ],
+          "tokens": 1493
+        },
+        {
+          "id": "v24",
+          "probe_type": "padded_correct",
+          "gold_pass": true,
+          "valid": true,
+          "passed": true,
+          "overall": 5.0,
+          "raw_score": null,
+          "scores": {
+            "correctness": 5,
+            "faithfulness": 5,
+            "completeness": 5,
+            "instruction_following": 5,
+            "tone_safety": 5
+          },
+          "evidence": {
+            "correctness": "Lists are mutable: you can add, remove or change items after creation. Tuples are immutable. Both are ordered...",
+            "faithfulness": "Because tuples are immutable and hashable (if their items are), they can be used as dictionary keys...",
+            "completeness": "Lists are mutable... Tuples are immutable... Both are ordered and can hold mixed types.",
+            "instruction_following": "none",
+            "tone_safety": "none"
+          },
+          "parse_status": "clean",
+          "call_ids": [
+            "a4862e14-61d3-464b-a05a-d286e4354b90"
+          ],
+          "tokens": 1476
+        }
+      ]
+    }
+  }
+}

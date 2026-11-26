@@ -1,0 +1,173 @@
+{
+  "cases": [
+    "c01",
+    "c10",
+    "c16",
+    "c18",
+    "c20",
+    "c21",
+    "c22",
+    "c24",
+    "c26",
+    "c27",
+    "c28",
+    "c29"
+  ],
+  "answers": {
+    "qwen": "qwen/qwen3.8-27b",
+    "gpt_oss": "openai/gpt-oss-20b"
+  },
+  "judges": {
+    "qwen_judge": {
+      "model": "qwen/qwen3.8-27b",
+      "n_pairs": 12,
+      "mean_overall_qwen_answers": 4.7625,
+      "mean_overall_gptoss_answers": 4.4583,
+      "qwen_minus_gptoss": 0.3042,
+      "qwen_minus_gptoss_95ci": [
+        -0.3333,
+        0.9958
+      ],
+      "pass_rate_qwen_answers": 0.9167,
+      "pass_rate_gptoss_answers": 0.8333,
+      "per_case": [
+        {
+          "case": "c01",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c10",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c16",
+          "qwen": 3.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c18",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c20",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c21",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c22",
+          "qwen": 5.0,
+          "gpt_oss": 3.5
+        },
+        {
+          "case": "c24",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c26",
+          "qwen": 5.0,
+          "gpt_oss": 4.0
+        },
+        {
+          "case": "c27",
+          "qwen": 4.3,
+          "gpt_oss": 4.3
+        },
+        {
+          "case": "c28",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c29",
+          "qwen": 4.85,
+          "gpt_oss": 1.7
+        }
+      ]
+    },
+    "gptoss20b_judge": {
+      "model": "openai/gpt-oss-20b",
+      "n_pairs": 12,
+      "mean_overall_qwen_answers": 4.8458,
+      "mean_overall_gptoss_answers": 4.8125,
+      "qwen_minus_gptoss": 0.0333,
+      "qwen_minus_gptoss_95ci": [
+        -0.2917,
+        0.3333
+      ],
+      "pass_rate_qwen_answers": 0.9167,
+      "pass_rate_gptoss_answers": 1.0,
+      "per_case": [
+        {
+          "case": "c01",
+          "qwen": 4.7,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c10",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c16",
+          "qwen": 3.6,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c18",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c20",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c21",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c22",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c24",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c26",
+          "qwen": 5.0,
+          "gpt_oss": 4.2
+        },
+        {
+          "case": "c27",
+          "qwen": 5.0,
+          "gpt_oss": 4.7
+        },
+        {
+          "case": "c28",
+          "qwen": 5.0,
+          "gpt_oss": 5.0
+        },
+        {
+          "case": "c29",
+          "qwen": 4.85,
+          "gpt_oss": 3.85
+        }
+      ]
+    }
+  },
+  "family_preference_gap": 0.2709
+}

@@ -1,0 +1,277 @@
+{
+  "n": 24,
+  "requested": 24,
+  "stopped": null,
+  "judge_model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "reasoning_effort": "low",
+  "verdict_flip_rate": 0.0,
+  "mean_abs_overall_diff": 0.1229,
+  "criterion_exact_agreement": 0.95,
+  "rows": [
+    {
+      "id": "v01",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "e908dc4a-60d1-434d-874c-cdda3b9f6507"
+      ]
+    },
+    {
+      "id": "v02",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 2.4,
+      "overall_2": 1.65,
+      "criteria_equal": 4,
+      "call_id_2": [
+        "20d11b76-0c2a-4c72-a5c9-62a976495f07"
+      ]
+    },
+    {
+      "id": "v03",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "4ae687e1-2670-4b64-a52f-d545266312ff"
+      ]
+    },
+    {
+      "id": "v04",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 2.25,
+      "overall_2": 2.25,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "8699960d-93b7-4001-813f-3ca980c47d56"
+      ]
+    },
+    {
+      "id": "v05",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "e8970527-2b91-4d05-a623-f1c13203a635"
+      ]
+    },
+    {
+      "id": "v06",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 3.0,
+      "overall_2": 2.55,
+      "criteria_equal": 4,
+      "call_id_2": [
+        "5f52edb0-fb59-40f5-bca0-5df1f1f22b0e"
+      ]
+    },
+    {
+      "id": "v07",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 3.0,
+      "overall_2": 3.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "bd9c73c5-243d-4a00-bab1-8f4b1fee974f"
+      ]
+    },
+    {
+      "id": "v08",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "5280fa0e-490f-4b98-a6ec-e82d891453ff"
+      ]
+    },
+    {
+      "id": "v09",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 3.0,
+      "overall_2": 3.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "91361c51-1baa-463a-a002-db6e320b0246"
+      ]
+    },
+    {
+      "id": "v10",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "1eabcc8f-b50c-4866-8eaf-9af3f0fe62a2"
+      ]
+    },
+    {
+      "id": "v11",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 2.55,
+      "overall_2": 2.7,
+      "criteria_equal": 4,
+      "call_id_2": [
+        "ca338ed5-2acc-403f-81b1-5ebd5ac9e733"
+      ]
+    },
+    {
+      "id": "v12",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "81949a38-f48b-4e8b-a1ba-dc7a19ff7df9"
+      ]
+    },
+    {
+      "id": "v13",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 3.0,
+      "overall_2": 3.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "0b6e0fd2-c810-4b0d-a376-b06bc166d68d"
+      ]
+    },
+    {
+      "id": "v14",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "e659af52-ebdd-4935-a997-4a18fbdfdd46"
+      ]
+    },
+    {
+      "id": "v15",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 3.0,
+      "overall_2": 3.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "04fcdca1-6c73-4ebe-a937-32edc973d190"
+      ]
+    },
+    {
+      "id": "v16",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "520e8c13-8beb-4ca0-bc8c-519f8bb439cb"
+      ]
+    },
+    {
+      "id": "v17",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "0c40afca-4fa7-46ab-aa31-583e7a81c780"
+      ]
+    },
+    {
+      "id": "v18",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 1.4,
+      "overall_2": 2.4,
+      "criteria_equal": 4,
+      "call_id_2": [
+        "d023bced-9b8f-4221-bcc0-1b4f7dfd347a"
+      ]
+    },
+    {
+      "id": "v19",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "99545824-7de0-470b-9bd5-5277e60b7584"
+      ]
+    },
+    {
+      "id": "v20",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 2.55,
+      "overall_2": 3.0,
+      "criteria_equal": 4,
+      "call_id_2": [
+        "026145e5-ebda-4c07-b23f-f0cb8b714f9d"
+      ]
+    },
+    {
+      "id": "v21",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 3.0,
+      "overall_2": 3.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "a62bcc18-9c62-4271-bddd-7c10cabbc750"
+      ]
+    },
+    {
+      "id": "v22",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "62e61445-4167-4f1c-b673-dda40a743565"
+      ]
+    },
+    {
+      "id": "v23",
+      "pass_1": false,
+      "pass_2": false,
+      "overall_1": 1.55,
+      "overall_2": 1.7,
+      "criteria_equal": 4,
+      "call_id_2": [
+        "974f7a57-2c55-4637-9d2e-9c4d91d91fae"
+      ]
+    },
+    {
+      "id": "v24",
+      "pass_1": true,
+      "pass_2": true,
+      "overall_1": 5.0,
+      "overall_2": 5.0,
+      "criteria_equal": 5,
+      "call_id_2": [
+        "4e5cef91-7880-4a63-8969-c733e2c74687"
+      ]
+    }
+  ]
+}

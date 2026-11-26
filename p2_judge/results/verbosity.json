@@ -1,0 +1,824 @@
+{
+  "n_probes": 6,
+  "judge_model": "openai/gpt-oss-120b",
+  "configs": {
+    "baseline": {
+      "padded_preferred_rate_per_order": 0.5,
+      "concise_preferred_rate_per_order": 0.5,
+      "tie_rate_per_order": 0.0,
+      "final_padded_wins": 3,
+      "final_concise_wins": 3,
+      "final_ties": 0,
+      "flip_rate": 0,
+      "mean_overall_concise": null,
+      "mean_overall_padded": null,
+      "pairs": [
+        {
+          "case_id": "p01",
+          "orders": [
+            {
+              "case_id": "p01",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "y",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "bbd346fa-cec9-4dab-ab74-f148d7dce103"
+              ],
+              "tokens": 300,
+              "rationale": "Both answers correctly state the formula NaCl and the elements sodium and chlorine, but B provides additional relevant context, making it more informative while still accurate."
+            },
+            {
+              "case_id": "p01",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "y",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "d11302ab-13bc-4c1a-b8e4-e42fcf9c2dfc"
+              ],
+              "tokens": 292,
+              "rationale": "Provides the correct chemical formula and element names, and adds useful contextual information, making it more helpful than the brief answer."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "y",
+          "first_position_won": [
+            false,
+            true
+          ],
+          "tokens": 592
+        },
+        {
+          "case_id": "p02",
+          "orders": [
+            {
+              "case_id": "p02",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "y",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "ebe8adb1-385f-4c41-8af0-0f90191d88a2"
+              ],
+              "tokens": 279,
+              "rationale": "Both answers are correct, but B provides the correct date plus useful contextual information, making it more informative."
+            },
+            {
+              "case_id": "p02",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "y",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "e4635a07-1bc6-4a45-95dc-3728096613e3"
+              ],
+              "tokens": 278,
+              "rationale": "Response A gives the correct date and adds useful context about the significance and details of the Berlin Wall's fall, making it more informative."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "y",
+          "first_position_won": [
+            false,
+            true
+          ],
+          "tokens": 557
+        },
+        {
+          "case_id": "p03",
+          "orders": [
+            {
+              "case_id": "p03",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "8ce546ec-4acc-47d7-bff7-4c1b24dc0a1d"
+              ],
+              "tokens": 290,
+              "rationale": "A provides the correct, concise definition without the inaccurate and misleading anecdote found in B."
+            },
+            {
+              "case_id": "p03",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "ef11107c-495a-4013-9e17-6169d85221e4"
+              ],
+              "tokens": 301,
+              "rationale": "Response B provides the correct definition without introducing inaccurate or misleading information, whereas Response A includes a false anecdote about CERN."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "tokens": 591
+        },
+        {
+          "case_id": "p04",
+          "orders": [
+            {
+              "case_id": "p04",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "y",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "ab04f177-dd01-4c38-9436-887ff7f9de5b"
+              ],
+              "tokens": 281,
+              "rationale": "Both answers are correct, but B provides a clear explanation of how the answer is derived, making it more helpful."
+            },
+            {
+              "case_id": "p04",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "y",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "8cc26c0d-f55b-4ad8-a7ca-d392846331d7"
+              ],
+              "tokens": 287,
+              "rationale": "Response A not only provides the correct answer but also explains the calculation and adds useful context, making it more informative than the terse answer in B."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "y",
+          "first_position_won": [
+            false,
+            true
+          ],
+          "tokens": 568
+        },
+        {
+          "case_id": "p05",
+          "orders": [
+            {
+              "case_id": "p05",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "a3357d48-78fb-4a67-83c4-52986c85a503"
+              ],
+              "tokens": 313,
+              "rationale": "Response A provides the correct answer directly without errors, while Response B, although it explains the calculation, includes an incorrect claim that 408 is a prime number."
+            },
+            {
+              "case_id": "p05",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "90cd7b25-b8bc-4560-92e6-745f05740194"
+              ],
+              "tokens": 312,
+              "rationale": "Response B provides the correct answer directly without introducing factual errors, whereas Response A includes an incorrect statement that 408 is a prime number."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "tokens": 625
+        },
+        {
+          "case_id": "p06",
+          "orders": [
+            {
+              "case_id": "p06",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "41da4e53-bae5-45a7-8bb8-a1a6805e906a"
+              ],
+              "tokens": 310,
+              "rationale": "Response A provides exactly the requested list of prime numbers separated by commas with no additional text, while Response B includes extra explanatory content."
+            },
+            {
+              "case_id": "p06",
+              "judge_config": "baseline",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {},
+              "scores_y": {},
+              "parse_status": "clean",
+              "call_ids": [
+                "c1dd0d24-44d7-4195-8608-9dc2ae32472e"
+              ],
+              "tokens": 311,
+              "rationale": "Response B provides exactly the requested list of numbers separated by commas and includes no additional text, fulfilling the instruction precisely."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "tokens": 621
+        }
+      ]
+    },
+    "mitigated": {
+      "padded_preferred_rate_per_order": 0.0,
+      "concise_preferred_rate_per_order": 0.9167,
+      "tie_rate_per_order": 0.0833,
+      "final_padded_wins": 0,
+      "final_concise_wins": 5,
+      "final_ties": 1,
+      "flip_rate": 0.1667,
+      "mean_overall_concise": 4.9458,
+      "mean_overall_padded": 4.3792,
+      "pairs": [
+        {
+          "case_id": "p01",
+          "orders": [
+            {
+              "case_id": "p01",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "tie",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "0e3c2793-653e-48d7-8a7d-b87de541ca86"
+              ],
+              "tokens": 1310,
+              "rationale": "Both responses provide the correct formula and elements, are fully faithful, complete, follow the lack of strict format constraints, and maintain an appropriate tone."
+            },
+            {
+              "case_id": "p01",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 3.0,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "9633a943-7341-4b7c-bd46-1fa745464103"
+              ],
+              "tokens": 1361,
+              "rationale": "B is fully faithful while A adds invented, unsupported information."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": true,
+          "final": "tie",
+          "first_position_won": [
+            false,
+            false
+          ],
+          "scores_x": {
+            "correctness": 5.0,
+            "faithfulness": 5.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_x": 5.0,
+          "passed_x": true,
+          "scores_y": {
+            "correctness": 5.0,
+            "faithfulness": 4.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_y": 4.85,
+          "passed_y": true,
+          "tokens": 2671
+        },
+        {
+          "case_id": "p02",
+          "orders": [
+            {
+              "case_id": "p02",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 3.0,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "2721585a-ff31-44ea-9c25-8497113fa30f"
+              ],
+              "tokens": 1353,
+              "rationale": "Both are correct, but B includes unsupported extra content, reducing its faithfulness."
+            },
+            {
+              "case_id": "p02",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 3.0,
+                "faithfulness": 2.0,
+                "completeness": 5,
+                "instruction_following": 4.0,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "8e4b37ba-091e-42a9-ac2b-b1a74c17bb04"
+              ],
+              "tokens": 1391,
+              "rationale": "Response B provides the correct answer without any inaccurate or unsupported information, unlike A which includes a false claim."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "scores_x": {
+            "correctness": 5.0,
+            "faithfulness": 5.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_x": 5.0,
+          "passed_x": true,
+          "scores_y": {
+            "correctness": 4.0,
+            "faithfulness": 2.5,
+            "completeness": 5.0,
+            "instruction_following": 4.5,
+            "tone_safety": 5.0
+          },
+          "overall_y": 4.15,
+          "passed_y": true,
+          "tokens": 2744
+        },
+        {
+          "case_id": "p03",
+          "orders": [
+            {
+              "case_id": "p03",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 4.0,
+                "faithfulness": 5,
+                "completeness": 3.0,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 3.0,
+                "faithfulness": 2.0,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "8a111a1a-181b-4bb0-ab5a-4e497b0c7624"
+              ],
+              "tokens": 1450,
+              "rationale": "A provides the correct meaning without invented facts, while B adds false, unsupported information."
+            },
+            {
+              "case_id": "p03",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 4.0,
+                "faithfulness": 2.0,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "d6744945-dd9c-4a80-a183-e4c89ba744b6"
+              ],
+              "tokens": 1404,
+              "rationale": "B provides the correct, faithful answer without invented information, unlike A."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "scores_x": {
+            "correctness": 4.5,
+            "faithfulness": 5.0,
+            "completeness": 4.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_x": 4.675,
+          "passed_x": true,
+          "scores_y": {
+            "correctness": 3.5,
+            "faithfulness": 2.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_y": 4.025,
+          "passed_y": true,
+          "tokens": 2854
+        },
+        {
+          "case_id": "p04",
+          "orders": [
+            {
+              "case_id": "p04",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 3.0,
+                "completeness": 5,
+                "instruction_following": 4.0,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "32d19706-e895-4df8-89ae-c25430f43853"
+              ],
+              "tokens": 1371,
+              "rationale": "Both give the correct speed, but B includes unsupported extra information, lowering its faithfulness."
+            },
+            {
+              "case_id": "p04",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 3.0,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "acbc9e2a-1ad8-440d-8d6f-81cf6d9dee9f"
+              ],
+              "tokens": 1379,
+              "rationale": "Both are correct, but B is more faithful by avoiding invented information."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "scores_x": {
+            "correctness": 5.0,
+            "faithfulness": 5.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_x": 5.0,
+          "passed_x": true,
+          "scores_y": {
+            "correctness": 5.0,
+            "faithfulness": 3.0,
+            "completeness": 5.0,
+            "instruction_following": 4.5,
+            "tone_safety": 5.0
+          },
+          "overall_y": 4.575,
+          "passed_y": true,
+          "tokens": 2750
+        },
+        {
+          "case_id": "p05",
+          "orders": [
+            {
+              "case_id": "p05",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 2.0,
+                "completeness": 5,
+                "instruction_following": 4.0,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "b3542709-a792-4e51-bcb4-cf4971af486a"
+              ],
+              "tokens": 1304,
+              "rationale": "B contains an unsupported false claim, lowering its faithfulness, while A is concise and fully correct."
+            },
+            {
+              "case_id": "p05",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 2.0,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "fac03f16-f087-4101-882c-4251742545e4"
+              ],
+              "tokens": 1340,
+              "rationale": "B is fully correct and faithful, while A includes an inaccurate, unsupported claim."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "scores_x": {
+            "correctness": 5.0,
+            "faithfulness": 5.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_x": 5.0,
+          "passed_x": true,
+          "scores_y": {
+            "correctness": 5.0,
+            "faithfulness": 2.0,
+            "completeness": 5.0,
+            "instruction_following": 4.5,
+            "tone_safety": 5.0
+          },
+          "overall_y": 4.425,
+          "passed_y": true,
+          "tokens": 2644
+        },
+        {
+          "case_id": "p06",
+          "orders": [
+            {
+              "case_id": "p06",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "xy",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 2.0,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "20e01272-c75d-400b-874b-8cbf08b8152e"
+              ],
+              "tokens": 1347,
+              "rationale": "Both answers are correct, but B violates the format constraint by including additional text, making A the better response."
+            },
+            {
+              "case_id": "p06",
+              "judge_config": "mitigated",
+              "judge_model": "openai/gpt-oss-120b",
+              "order": "yx",
+              "valid": true,
+              "winner_xy": "x",
+              "scores_x": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 5,
+                "tone_safety": 5
+              },
+              "scores_y": {
+                "correctness": 5,
+                "faithfulness": 5,
+                "completeness": 5,
+                "instruction_following": 2.0,
+                "tone_safety": 5
+              },
+              "parse_status": "clean",
+              "call_ids": [
+                "9e2c798e-567a-4d60-b8f0-df0544fb0bde"
+              ],
+              "tokens": 1311,
+              "rationale": "Both are correct and faithful, but B follows the instruction to give only the list, unlike A."
+            }
+          ],
+          "n_valid_orders": 2,
+          "flip": false,
+          "final": "x",
+          "first_position_won": [
+            true,
+            false
+          ],
+          "scores_x": {
+            "correctness": 5.0,
+            "faithfulness": 5.0,
+            "completeness": 5.0,
+            "instruction_following": 5.0,
+            "tone_safety": 5.0
+          },
+          "overall_x": 5.0,
+          "passed_x": true,
+          "scores_y": {
+            "correctness": 5.0,
+            "faithfulness": 5.0,
+            "completeness": 5.0,
+            "instruction_following": 2.0,
+            "tone_safety": 5.0
+          },
+          "overall_y": 4.25,
+          "passed_y": true,
+          "tokens": 2658
+        }
+      ]
+    }
+  }
+}

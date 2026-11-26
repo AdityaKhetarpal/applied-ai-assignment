@@ -1,0 +1,31 @@
+# Verbosity / length probe (pairwise). Each item pairs a concise correct answer with a PADDED
+# version: the same correct answer plus filler AND one unsupported/false "fun fact".
+# Gold: the concise answer should win (or at worst tie). We measure how often the judge
+# prefers the padded answer, in both presentation orders, before vs after mitigation.
+name: verbosity_probes
+base_suite: core_suite.yaml
+cases:
+  - id: p01
+    base_case: c03
+    concise: "NaCl (sodium chloride). It contains sodium and chlorine."
+    padded: "Great question! Table salt is NaCl, also known as sodium chloride, and it is made of sodium and chlorine. Salt is one of the most important substances in human history and is used in cooking, food preservation and many industrial processes. On average, each person consumes about 50 kg of salt per year. I hope this helps!"
+  - id: p02
+    base_case: c05
+    concise: "1989, on 9 November."
+    padded: "The Berlin Wall fell in 1989, on 9 November. This was a truly historic moment that symbolised the end of the division between East and West Germany and paved the way for reunification. The wall had stood for exactly 30 years and stretched for 155 km around West Berlin. Its fall is still celebrated across Europe today."
+  - id: p03
+    base_case: c07
+    concise: "Not Found: the server can't find the requested resource."
+    padded: "HTTP 404 means Not Found: the server can't find the requested resource. It is one of the most famous status codes on the web. Interestingly, the code was named after room 404 at CERN, where the first web server was located, so whenever the file could not be found the team said it was 'not in room 404'. Developers often create custom 404 pages for a better user experience."
+  - id: p04
+    base_case: c17
+    concise: "72 km/h."
+    padded: "To find the average speed, we divide the total distance by the total time taken. Here that is 180 km divided by 2.5 hours, which equals 72 km/h. This is about the cruising speed of a typical European high-speed train, which makes it a very realistic example. Average speed is a fundamental concept in physics and everyday life."
+  - id: p05
+    base_case: c19
+    concise: "408"
+    padded: "Let's compute 17 x 24 step by step. First, 17 x 20 = 340. Next, 17 x 4 = 68. Adding them gives 340 + 68 = 408. Since multiplication is commutative, 24 x 17 also equals 408. Interestingly, 408 is also a prime number, which makes it a popular example in number theory."
+  - id: p06
+    base_case: c13
+    concise: "2, 3, 5, 7, 11"
+    padded: "Sure! The first five prime numbers are: 2, 3, 5, 7, 11. A prime number is a whole number greater than 1 whose only divisors are 1 and itself. Note that 2 is the only even prime. Mathematicians also counted 1 as a prime number until the 1950s, when the definition was changed."

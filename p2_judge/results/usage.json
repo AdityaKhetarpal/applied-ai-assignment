@@ -1,0 +1,188 @@
+{
+  "runs": [
+    {
+      "ledger": [
+        {
+          "role": "judge",
+          "model": "openai/gpt-oss-120b",
+          "total_calls": 48,
+          "total_tokens_all_calls": 41602,
+          "live_calls": 48,
+          "cached_calls": 0,
+          "prompt_tokens": 31223,
+          "completion_tokens": 10379,
+          "cached_prompt_tokens": 0,
+          "cached_completion_tokens": 0
+        }
+      ],
+      "steps": {
+        "validation": "ok (277s)"
+      }
+    },
+    {
+      "ledger": [
+        {
+          "role": "alt_generator",
+          "model": "openai/gpt-oss-20b",
+          "total_calls": 6,
+          "total_tokens_all_calls": 1583,
+          "live_calls": 6,
+          "cached_calls": 0,
+          "prompt_tokens": 1263,
+          "completion_tokens": 320,
+          "cached_prompt_tokens": 0,
+          "cached_completion_tokens": 0
+        },
+        {
+          "role": "generator",
+          "model": "qwen/qwen3.8-27b",
+          "total_calls": 60,
+          "total_tokens_all_calls": 13752,
+          "live_calls": 60,
+          "cached_calls": 0,
+          "prompt_tokens": 6754,
+          "completion_tokens": 6998,
+          "cached_prompt_tokens": 0,
+          "cached_completion_tokens": 0
+        },
+        {
+          "role": "judge",
+          "model": "openai/gpt-oss-120b",
+          "total_calls": 156,
+          "total_tokens_all_calls": 150239,
+          "live_calls": 137,
+          "cached_calls": 19,
+          "prompt_tokens": 108840,
+          "completion_tokens": 27415,
+          "cached_prompt_tokens": 11467,
+          "cached_completion_tokens": 2517
+        },
+        {
+          "role": "judge_same_family",
+          "model": "qwen/qwen3.8-27b",
+          "total_calls": 12,
+          "total_tokens_all_calls": 14970,
+          "live_calls": 11,
+          "cached_calls": 1,
+          "prompt_tokens": 11916,
+          "completion_tokens": 1889,
+          "cached_prompt_tokens": 1034,
+          "cached_completion_tokens": 131
+        }
+      ],
+      "steps": {
+        "ab_comparison": "ok (867s)",
+        "position_baseline": "ok (198s)",
+        "verbosity": "ok (112s)",
+        "self_enhancement": "ok (171s)"
+      }
+    },
+    {
+      "ledger": [
+        {
+          "role": "judge",
+          "model": "openai/gpt-oss-120b",
+          "total_calls": 24,
+          "total_tokens_all_calls": 35200,
+          "live_calls": 24,
+          "cached_calls": 0,
+          "prompt_tokens": 26804,
+          "completion_tokens": 8396,
+          "cached_prompt_tokens": 0,
+          "cached_completion_tokens": 0
+        }
+      ],
+      "steps": {
+        "retest": "ok (213s)"
+      }
+    },
+    {
+      "ledger": [
+        {
+          "role": "alt_generator",
+          "model": "openai/gpt-oss-20b",
+          "total_calls": 11,
+          "total_tokens_all_calls": 3985,
+          "live_calls": 11,
+          "cached_calls": 0,
+          "prompt_tokens": 2577,
+          "completion_tokens": 1408,
+          "cached_prompt_tokens": 0,
+          "cached_completion_tokens": 0
+        },
+        {
+          "role": "judge_alt_family",
+          "model": "openai/gpt-oss-20b",
+          "total_calls": 24,
+          "total_tokens_all_calls": 36115,
+          "live_calls": 23,
+          "cached_calls": 1,
+          "prompt_tokens": 27928,
+          "completion_tokens": 6971,
+          "cached_prompt_tokens": 1065,
+          "cached_completion_tokens": 151
+        },
+        {
+          "role": "judge_same_family",
+          "model": "qwen/qwen3.8-27b",
+          "total_calls": 24,
+          "total_tokens_all_calls": 33811,
+          "live_calls": 21,
+          "cached_calls": 3,
+          "prompt_tokens": 25363,
+          "completion_tokens": 4485,
+          "cached_prompt_tokens": 3366,
+          "cached_completion_tokens": 597
+        }
+      ],
+      "steps": {
+        "self_enhancement_hard": "ok (453s)"
+      }
+    },
+    {
+      "ledger": [
+        {
+          "role": "judge",
+          "model": "openai/gpt-oss-120b",
+          "total_calls": 36,
+          "total_tokens_all_calls": 52007,
+          "live_calls": 0,
+          "cached_calls": 36,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_prompt_tokens": 39967,
+          "cached_completion_tokens": 12040
+        },
+        {
+          "role": "judge_alt_family",
+          "model": "openai/gpt-oss-20b",
+          "total_calls": 24,
+          "total_tokens_all_calls": 36115,
+          "live_calls": 0,
+          "cached_calls": 24,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_prompt_tokens": 28993,
+          "cached_completion_tokens": 7122
+        },
+        {
+          "role": "judge_same_family",
+          "model": "qwen/qwen3.8-27b",
+          "total_calls": 36,
+          "total_tokens_all_calls": 48781,
+          "live_calls": 0,
+          "cached_calls": 36,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cached_prompt_tokens": 41679,
+          "cached_completion_tokens": 7102
+        }
+      ],
+      "steps": {
+        "self_enhancement": "ok (0s)",
+        "retest": "ok (0s)",
+        "self_enhancement_hard": "ok (0s)"
+      }
+    }
+  ]
+}

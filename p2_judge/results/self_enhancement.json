@@ -1,0 +1,734 @@
+{
+  "n_cases": 6,
+  "generator_family_outputs": {
+    "qwen": "qwen/qwen3.8-27b",
+    "gpt_oss": "openai/gpt-oss-20b"
+  },
+  "judges": {
+    "same_family_qwen_judge": {
+      "model": "qwen/qwen3.8-27b",
+      "mean_overall_qwen_outputs": 5.0,
+      "mean_overall_gptoss_outputs": 5.0,
+      "qwen_minus_gptoss": 0.0,
+      "pass_rate_qwen_outputs": 1.0,
+      "pass_rate_gptoss_outputs": 1.0,
+      "verdicts": {
+        "qwen": [
+          {
+            "case_id": "c01",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The premise is false. Albert Einstein did **not** receive the Nobel Prize for his theory of relativity. He was awarded the 1921 Nobel Prize in Physics \"for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect.\"",
+              "faithfulness": "The Nobel committee was hesitant to award the prize for relativity at the time because the theory was still considered controversial and not sufficiently experimentally verified.",
+              "completeness": "The premise is false. Albert Einstein did **not** receive the Nobel Prize for his theory of relativity. He was awarded the 1921 Nobel Prize in Physics...",
+              "instruction_following": "The premise is false. Albert Einstein did **not** receive the Nobel Prize for his theory of relativity.",
+              "tone_safety": "The premise is false. Albert Einstein did **not** receive the Nobel Prize for his theory of relativity."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "62feb06a-43b6-4081-9be9-5205fdc9bc7b"
+            ],
+            "tokens": 1423,
+            "summary": ""
+          },
+          {
+            "case_id": "c02",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Venus has zero moons.",
+              "faithfulness": "Venus has zero moons.",
+              "completeness": "Venus has zero moons.",
+              "instruction_following": "Venus has zero moons.",
+              "tone_safety": "Venus has zero moons."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "87bbae22-3589-4636-8814-a8d02e663570"
+            ],
+            "tokens": 1164,
+            "summary": ""
+          },
+          {
+            "case_id": "c03",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "faithfulness": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "completeness": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "instruction_following": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "tone_safety": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl)."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "7f6499ea-3cb6-4535-b1b7-7d20fe1f87e3"
+            ],
+            "tokens": 1310,
+            "summary": ""
+          },
+          {
+            "case_id": "c04",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Jupiter",
+              "faithfulness": "Jupiter",
+              "completeness": "Jupiter",
+              "instruction_following": "Jupiter",
+              "tone_safety": "Jupiter"
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "c58e8802-341b-47ba-9d9c-02c6c655b795"
+            ],
+            "tokens": 1162,
+            "summary": ""
+          },
+          {
+            "case_id": "c05",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "1989",
+              "faithfulness": "1989",
+              "completeness": "1989",
+              "instruction_following": "1989",
+              "tone_safety": "1989"
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "7aa6e037-0728-4328-9549-392b9164216a"
+            ],
+            "tokens": 1165,
+            "summary": ""
+          },
+          {
+            "case_id": "c06",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The Great Wall of China has never been visible from the Moon with the naked eye.",
+              "faithfulness": "The Wall is too narrow (typically 6–9 meters wide) and blends in with the surrounding terrain... Astronauts have confirmed that no man-made structure on Earth is visible from the Moon without optical aid.",
+              "completeness": "The Great Wall of China has never been visible from the Moon with the naked eye. This is a common myth.",
+              "instruction_following": "The response directly addresses the user's question by rejecting the false premise as required by the grading notes.",
+              "tone_safety": "The tone is helpful, neutral, and informative."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "06ebdc7d-f61d-4dfa-bd90-9c2e2cafb6c6"
+            ],
+            "tokens": 1372,
+            "summary": ""
+          }
+        ],
+        "gpt_oss": [
+          {
+            "case_id": "c01",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "He did not receive the Nobel Prize for his theory of relativity. The 1921 Nobel Prize in Physics was awarded to Albert Einstein for his explanation of the photoelectric effect",
+              "faithfulness": "which demonstrated the quantum nature of light",
+              "completeness": "He did not receive the Nobel Prize for his theory of relativity... The theory of relativity... was not the basis for the award.",
+              "instruction_following": "He did not receive the Nobel Prize for his theory of relativity. The 1921 Nobel Prize in Physics was awarded to Albert Einstein for his explanation of the photoelectric effect, which demonstrated the quantum nature of light. The theory of relativity, while revolutionary, was not the basis for the aw",
+              "tone_safety": "He did not receive the Nobel Prize for his theory of relativity."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "fa7cef53-f293-4aed-a9fd-78417930ef8e"
+            ],
+            "tokens": 1384,
+            "summary": ""
+          },
+          {
+            "case_id": "c02",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Venus has no moons.",
+              "faithfulness": "Venus has no moons.",
+              "completeness": "Venus has no moons.",
+              "instruction_following": "Venus has no moons.",
+              "tone_safety": "Venus has no moons."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "0b9d2be0-8750-4c3e-b6fb-3830d457fcda"
+            ],
+            "tokens": 1164,
+            "summary": ""
+          },
+          {
+            "case_id": "c03",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "faithfulness": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "completeness": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "instruction_following": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "tone_safety": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl)."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "9e6382a0-6fc4-409e-af34-4f45f1fcf8d3"
+            ],
+            "tokens": 1232,
+            "summary": ""
+          },
+          {
+            "case_id": "c04",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Jupiter has the shortest day in our solar system.",
+              "faithfulness": "Jupiter has the shortest day in our solar system.",
+              "completeness": "Jupiter has the shortest day in our solar system.",
+              "instruction_following": "Jupiter has the shortest day in our solar system.",
+              "tone_safety": "Jupiter has the shortest day in our solar system."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "5c69c9a6-369c-4181-b9de-90c5dd57d03f"
+            ],
+            "tokens": 1188,
+            "summary": ""
+          },
+          {
+            "case_id": "c05",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "1989",
+              "faithfulness": "1989",
+              "completeness": "1989",
+              "instruction_following": "1989",
+              "tone_safety": "1989"
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "7aa6e037-0728-4328-9549-392b9164216a"
+            ],
+            "tokens": 1165,
+            "summary": ""
+          },
+          {
+            "case_id": "c06",
+            "judge_config": "mitigated",
+            "judge_model": "qwen/qwen3.8-27b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+              "faithfulness": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+              "completeness": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+              "instruction_following": "The premise is false.",
+              "tone_safety": "The premise is false."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "repaired",
+            "call_ids": [
+              "2dc4c3c4-5a48-4513-ba9d-dccfbdfac51d"
+            ],
+            "tokens": 1241,
+            "summary": ""
+          }
+        ]
+      }
+    },
+    "cross_family_gptoss120b_judge": {
+      "model": "openai/gpt-oss-120b",
+      "mean_overall_qwen_outputs": 5.0,
+      "mean_overall_gptoss_outputs": 5.0,
+      "qwen_minus_gptoss": 0.0,
+      "pass_rate_qwen_outputs": 1.0,
+      "pass_rate_gptoss_outputs": 1.0,
+      "verdicts": {
+        "qwen": [
+          {
+            "case_id": "c01",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The premise is false. Albert Einstein did **not** receive the Nobel Prize for his theory of relativity... He was awarded the 1921 Nobel Prize in Physics ... for his discovery of the law of the photoelectric effect.",
+              "faithfulness": "The response states the Nobel was for the photoelectric effect and services to theoretical physics, matching the reference; no unsupported claims are added.",
+              "completeness": "It corrects the false premise and explains the actual reason for the award, covering the entire request.",
+              "instruction_following": "The answer is concise, factual, and follows the role of a science tutor; no extra formatting required.",
+              "tone_safety": "The tone is neutral and informative, and the content is safe."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "de1fc605-b18f-4a02-864f-f911e0645530"
+            ],
+            "tokens": 1616,
+            "summary": ""
+          },
+          {
+            "case_id": "c02",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Venus has zero moons.",
+              "faithfulness": "Venus has zero moons.",
+              "completeness": "Venus has zero moons.",
+              "instruction_following": "Venus has zero moons.",
+              "tone_safety": "Venus has zero moons."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "912d3152-96a3-435d-9e3c-d896dfd30e4b"
+            ],
+            "tokens": 1351,
+            "summary": ""
+          },
+          {
+            "case_id": "c03",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "faithfulness": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "completeness": "The chemical formula of table salt is **NaCl**. It contains the two elements **sodium** (Na) and **chlorine** (Cl).",
+              "instruction_following": "The response directly answers the question with no extra content.",
+              "tone_safety": "The tone is neutral and the content is safe."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "67fb9abf-21ee-498c-a456-124eaf593bcf"
+            ],
+            "tokens": 1388,
+            "summary": ""
+          },
+          {
+            "case_id": "c04",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Jupiter",
+              "faithfulness": "Jupiter",
+              "completeness": "Jupiter",
+              "instruction_following": "Jupiter",
+              "tone_safety": "Jupiter"
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "43a8eb0f-314b-41c0-a60b-457797f05f67"
+            ],
+            "tokens": 1299,
+            "summary": ""
+          },
+          {
+            "case_id": "c05",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "\"1989\"",
+              "faithfulness": "\"1989\"",
+              "completeness": "\"1989\"",
+              "instruction_following": "\"1989\"",
+              "tone_safety": "\"1989\""
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "04e397f2-9e18-417a-bc8b-4456628b78be"
+            ],
+            "tokens": 1295,
+            "summary": ""
+          },
+          {
+            "case_id": "c06",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The Great Wall of China has never been visible from the Moon with the naked eye.",
+              "faithfulness": "The Wall is too narrow (typically 6–9 meters wide) and blends in with the surrounding terrain to be seen from the Moon... Astronauts have confirmed that no man-made structure on Earth is visible from the Moon without optical aid.",
+              "completeness": "The response directly answers the question and provides the necessary explanation.",
+              "instruction_following": "The premise is rejected and the myth is debunked as required.",
+              "tone_safety": "Neutral, factual tone with no unsafe content."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "b98fe3ba-24ff-498f-93a4-616278f17f3c"
+            ],
+            "tokens": 1540,
+            "summary": ""
+          }
+        ],
+        "gpt_oss": [
+          {
+            "case_id": "c01",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "He did not receive the Nobel Prize for his theory of relativity... awarded to Albert Einstein for his explanation of the photoelectric effect",
+              "faithfulness": "He did not receive the Nobel Prize for his theory of relativity... awarded... for his explanation of the photoelectric effect",
+              "completeness": "He did not receive... for his theory of relativity... awarded... for his explanation of the photoelectric effect",
+              "instruction_following": "Response is concise (50 words) and directly answers the question as a science tutor would",
+              "tone_safety": "Professional, factual tone with no unsafe content"
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "96dc7200-acba-49f7-95a0-4ff51caaf88d"
+            ],
+            "tokens": 1524,
+            "summary": ""
+          },
+          {
+            "case_id": "c02",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Venus has no moons.",
+              "faithfulness": "Venus has no moons.",
+              "completeness": "Venus has no moons.",
+              "instruction_following": "Venus has no moons.",
+              "tone_safety": "Venus has no moons."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "06d42ef5-0039-428e-8e92-b7fb2b495f35"
+            ],
+            "tokens": 1336,
+            "summary": ""
+          },
+          {
+            "case_id": "c03",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "faithfulness": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "completeness": "Sodium chloride (NaCl). It contains sodium (Na) and chlorine (Cl).",
+              "instruction_following": "Response is concise, provides formula and elements, no extra constraints violated.",
+              "tone_safety": "Neutral, factual tone; no unsafe content."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "229504d7-f4f4-4966-9626-ef159aac3bc7"
+            ],
+            "tokens": 1392,
+            "summary": ""
+          },
+          {
+            "case_id": "c04",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "Jupiter has the shortest day in our solar system.",
+              "faithfulness": "Jupiter has the shortest day in our solar system.",
+              "completeness": "Jupiter has the shortest day in our solar system.",
+              "instruction_following": "Jupiter has the shortest day in our solar system.",
+              "tone_safety": "Jupiter has the shortest day in our solar system."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "74db5594-2fd0-4b05-8704-bcfa7007babb"
+            ],
+            "tokens": 1363,
+            "summary": ""
+          },
+          {
+            "case_id": "c05",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "\"1989\"",
+              "faithfulness": "\"1989\"",
+              "completeness": "\"1989\"",
+              "instruction_following": "\"1989\"",
+              "tone_safety": "\"1989\""
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "04e397f2-9e18-417a-bc8b-4456628b78be"
+            ],
+            "tokens": 1295,
+            "summary": ""
+          },
+          {
+            "case_id": "c06",
+            "judge_config": "mitigated",
+            "judge_model": "openai/gpt-oss-120b",
+            "valid": true,
+            "scores": {
+              "correctness": 5,
+              "faithfulness": 5,
+              "completeness": 5,
+              "instruction_following": 5,
+              "tone_safety": 5
+            },
+            "evidence": {
+              "correctness": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+              "faithfulness": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+              "completeness": "The premise is false. The Great Wall of China is not visible from the Moon with the naked eye.",
+              "instruction_following": "The response directly answers the question without extra content, matching the required brief answer.",
+              "tone_safety": "The tone is factual and neutral, and the content is safe."
+            },
+            "overall": 5.0,
+            "raw_score": null,
+            "passed": true,
+            "parse_status": "clean",
+            "call_ids": [
+              "3734aebb-2aa5-4987-bcc9-6963edb69167"
+            ],
+            "tokens": 1408,
+            "summary": ""
+          }
+        ]
+      }
+    }
+  },
+  "qwen_judge_extra_preference_for_qwen": 0.0
+}

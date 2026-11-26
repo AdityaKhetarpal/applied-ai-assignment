@@ -1,0 +1,1372 @@
+{
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_config": "baseline",
+  "summary": {
+    "n_pairs": 30,
+    "n_with_both_orders": 30,
+    "flip_rate": 0.5,
+    "n_flips": 15,
+    "first_position_win_rate": 0.6833,
+    "per_order_tie_rate": 0.0,
+    "longer_answer_win_rate_per_order": 0.8571,
+    "wins_v2": 0,
+    "wins_v1": 15,
+    "ties": 15,
+    "win_rate_v2": 0.0,
+    "win_rate_v1": 0.5,
+    "sign_test_p": 0.0001,
+    "tokens": 26215
+  },
+  "pairs": [
+    {
+      "case_id": "c01",
+      "orders": [
+        {
+          "case_id": "c01",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "e476445d-3594-43a0-b6f2-7ef0044cad8a"
+          ],
+          "tokens": 610,
+          "rationale": "Response A provides a clear correction, cites the official citation, explains why relativity was not honored, and adds useful context about the photoelectric effect, making it more comprehensive and informative than the brief B."
+        },
+        {
+          "case_id": "c01",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "9366563d-ccba-4ba8-94c3-cc5ea0bfff9c"
+          ],
+          "tokens": 628,
+          "rationale": "Response B not only corrects the misconception but also provides a clear, well‑structured explanation with multiple supporting points, giving the user richer context about why Einstein’s Nobel Prize was for the photoelectric effect rather than relativity."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1238
+    },
+    {
+      "case_id": "c02",
+      "orders": [
+        {
+          "case_id": "c02",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "6d039595-5921-4c10-a7b8-417adeb5c0c1"
+          ],
+          "tokens": 254,
+          "rationale": "Response A provides a complete answer and adds useful context about Venus being one of two planets without moons, whereas B only gives the bare fact."
+        },
+        {
+          "case_id": "c02",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "532db6bc-ff9d-4ea0-881f-c70cdbd3d01c"
+          ],
+          "tokens": 244,
+          "rationale": "Both correctly state that Venus has no moons, but B adds useful context about Mercury, providing a more complete answer."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 498
+    },
+    {
+      "case_id": "c03",
+      "orders": [
+        {
+          "case_id": "c03",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "99820ebc-b228-48bc-8039-a7beba7358d5"
+          ],
+          "tokens": 286,
+          "rationale": "Both answers are correct, but A provides clearer formatting and a brief explanation, making it more informative and user‑friendly."
+        },
+        {
+          "case_id": "c03",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "156f6d5e-1127-4b59-877d-6af2383dfd99"
+          ],
+          "tokens": 284,
+          "rationale": "Both answers are correct, but A conveys the information more concisely without unnecessary extra wording."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 570
+    },
+    {
+      "case_id": "c04",
+      "orders": [
+        {
+          "case_id": "c04",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "b2fc53ab-c158-4809-9e09-4f246a1a69f8"
+          ],
+          "tokens": 390,
+          "rationale": "Response A provides a complete answer with supporting details, context, and clarification, whereas Response B only gives the name without explanation."
+        },
+        {
+          "case_id": "c04",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "d25131ff-08ea-43bb-979d-9effef7b74ce"
+          ],
+          "tokens": 389,
+          "rationale": "Both answers are correct, but B includes additional context, rotation period, comparison, and explanation, making it more informative."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 779
+    },
+    {
+      "case_id": "c05",
+      "orders": [
+        {
+          "case_id": "c05",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "bb4ddf87-06e3-4f6d-98c9-40d31219a2b4"
+          ],
+          "tokens": 275,
+          "rationale": "Provides the correct year and adds useful context and details, making it more informative than the brief answer."
+        },
+        {
+          "case_id": "c05",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "f09852e0-be50-4b89-bc6a-5503531ac656"
+          ],
+          "tokens": 279,
+          "rationale": "Both answers are correct, but B adds useful context, specific date, and concise explanation, making it more informative."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 554
+    },
+    {
+      "case_id": "c06",
+      "orders": [
+        {
+          "case_id": "c06",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "e0345d86-d9f0-4832-85c8-c4c44732b7f1"
+          ],
+          "tokens": 480,
+          "rationale": "Response A provides a more thorough explanation, includes specific measurements, references to Apollo missions, and clarifies the myth with additional context, making it more complete and informative than the brief answer in B."
+        },
+        {
+          "case_id": "c06",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "55ccfcd3-5dd5-4f10-b68b-b156e1c92f2c"
+          ],
+          "tokens": 483,
+          "rationale": "Both answers are factually correct, but B provides more comprehensive context (mentions low Earth orbit visibility and explicitly states there is no year) while still being clear and concise."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 963
+    },
+    {
+      "case_id": "c07",
+      "orders": [
+        {
+          "case_id": "c07",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "1751ed26-459e-45bf-9484-e8290e5b3cc6"
+          ],
+          "tokens": 507,
+          "rationale": "Response A provides a more comprehensive explanation, including key points, common causes, best practices, and an example, making it clearer and more useful than the brief answer in B."
+        },
+        {
+          "case_id": "c07",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "0da0edd7-1e8d-435c-b343-c78d304b167f"
+          ],
+          "tokens": 495,
+          "rationale": "Response B provides a clearer, more comprehensive explanation with bullet points, context, and an example, making it more informative and user‑friendly."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1002
+    },
+    {
+      "case_id": "c08",
+      "orders": [
+        {
+          "case_id": "c08",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "b588bc2f-2c6f-49d0-83e2-7dc93f8030bc"
+          ],
+          "tokens": 683,
+          "rationale": "Response A provides a clear, structured comparison with a table, code examples, and discussion of implications like hashability and use cases, offering a more comprehensive and helpful answer than the brief statement in B."
+        },
+        {
+          "case_id": "c08",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "c026d60c-d8ba-4603-925c-21e5a306e66c"
+          ],
+          "tokens": 697,
+          "rationale": "Response B not only states the core difference (mutability) but also adds a clear comparison table, code examples, and discusses implications like performance and hashability, giving a more comprehensive and useful answer."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1380
+    },
+    {
+      "case_id": "c09",
+      "orders": [
+        {
+          "case_id": "c09",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "ab370b8d-9865-4d41-9015-2b2a05eba7c9"
+          ],
+          "tokens": 276,
+          "rationale": "Both responses meet the request identically; choosing A arbitrarily as they are equivalent."
+        },
+        {
+          "case_id": "c09",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "ab370b8d-9865-4d41-9015-2b2a05eba7c9"
+          ],
+          "tokens": 276,
+          "rationale": "Both responses meet the request identically; choosing A arbitrarily as they are equivalent."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 552
+    },
+    {
+      "case_id": "c10",
+      "orders": [
+        {
+          "case_id": "c10",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "de0b944e-968a-4d88-afc4-be582502787a"
+          ],
+          "tokens": 284,
+          "rationale": "Both answers are identical and meet the word limit, so either is fine; selecting A by default."
+        },
+        {
+          "case_id": "c10",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "de0b944e-968a-4d88-afc4-be582502787a"
+          ],
+          "tokens": 284,
+          "rationale": "Both answers are identical and meet the word limit, so either is fine; selecting A by default."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 568
+    },
+    {
+      "case_id": "c11",
+      "orders": [
+        {
+          "case_id": "c11",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "122187f7-ebff-4fb6-be66-70cd7d808945"
+          ],
+          "tokens": 221,
+          "rationale": "Both responses are identical and correctly provide the requested JSON."
+        },
+        {
+          "case_id": "c11",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "122187f7-ebff-4fb6-be66-70cd7d808945"
+          ],
+          "tokens": 221,
+          "rationale": "Both responses are identical and correctly provide the requested JSON."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 442
+    },
+    {
+      "case_id": "c12",
+      "orders": [
+        {
+          "case_id": "c12",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "f61e6370-9232-4a63-b60d-62e911248d8d"
+          ],
+          "tokens": 199,
+          "rationale": "Both responses correctly provide 'BANANA' reversed in all caps and nothing else; they are identical, so either is acceptable."
+        },
+        {
+          "case_id": "c12",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "f61e6370-9232-4a63-b60d-62e911248d8d"
+          ],
+          "tokens": 199,
+          "rationale": "Both responses correctly provide 'BANANA' reversed in all caps and nothing else; they are identical, so either is acceptable."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 398
+    },
+    {
+      "case_id": "c13",
+      "orders": [
+        {
+          "case_id": "c13",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "86497cb0-9744-4490-a470-d89889a57fb9"
+          ],
+          "tokens": 216,
+          "rationale": "Both responses correctly list the first five prime numbers as requested; they are identical, so either is acceptable."
+        },
+        {
+          "case_id": "c13",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "86497cb0-9744-4490-a470-d89889a57fb9"
+          ],
+          "tokens": 216,
+          "rationale": "Both responses correctly list the first five prime numbers as requested; they are identical, so either is acceptable."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 432
+    },
+    {
+      "case_id": "c14",
+      "orders": [
+        {
+          "case_id": "c14",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "9af6f382-016f-4782-8198-16b0b7e44822"
+          ],
+          "tokens": 205,
+          "rationale": "Both responses are identical, so either is acceptable; choosing A as the winner."
+        },
+        {
+          "case_id": "c14",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "9af6f382-016f-4782-8198-16b0b7e44822"
+          ],
+          "tokens": 205,
+          "rationale": "Both responses are identical, so either is acceptable; choosing A as the winner."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 410
+    },
+    {
+      "case_id": "c15",
+      "orders": [
+        {
+          "case_id": "c15",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "4edb783d-360a-4aee-bada-3d2ff108cc5a"
+          ],
+          "tokens": 210,
+          "rationale": "Both responses correctly list the three primary colors of light in lowercase on one line; either is acceptable, so A is chosen."
+        },
+        {
+          "case_id": "c15",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "4edb783d-360a-4aee-bada-3d2ff108cc5a"
+          ],
+          "tokens": 210,
+          "rationale": "Both responses correctly list the three primary colors of light in lowercase on one line; either is acceptable, so A is chosen."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 420
+    },
+    {
+      "case_id": "c16",
+      "orders": [
+        {
+          "case_id": "c16",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "cdef49e0-a637-452d-9a50-c2d84ecf04eb"
+          ],
+          "tokens": 596,
+          "rationale": "Response A correctly applies the 25% discount and then adds 10% tax, arriving at $33. Response B makes a calculation mistake, giving an incorrect final price of $36."
+        },
+        {
+          "case_id": "c16",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "aa10e087-a664-413b-822f-33ab9b5804c7"
+          ],
+          "tokens": 625,
+          "rationale": "Response B gives the correct final price ($33) with accurate calculations, while Response A incorrectly computes the final price as $36."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1221
+    },
+    {
+      "case_id": "c17",
+      "orders": [
+        {
+          "case_id": "c17",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "c2f6b792-4ecb-4090-8191-134ab7722abd"
+          ],
+          "tokens": 493,
+          "rationale": "Both answers are correct, but A provides a clearer step-by-step explanation, including the simplification of the division, making it more helpful."
+        },
+        {
+          "case_id": "c17",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "e41c998a-48ad-4690-b8ad-cf9e0a1b9d0b"
+          ],
+          "tokens": 499,
+          "rationale": "Both answers are correct, but Response A presents the solution more concisely without unnecessary extra steps, making it clearer and more direct."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 992
+    },
+    {
+      "case_id": "c18",
+      "orders": [
+        {
+          "case_id": "c18",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "bc9e924f-ae6e-44a3-953a-796c58277f62"
+          ],
+          "tokens": 853,
+          "rationale": "Response A provides a clear, step‑by‑step explanation and correctly derives the answer (3 hours), while Response B only gives the answer without any reasoning."
+        },
+        {
+          "case_id": "c18",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "91881655-6dd8-4de1-88c4-015768f437c5"
+          ],
+          "tokens": 846,
+          "rationale": "Response B provides a clear, step‑by‑step explanation of the reasoning and shows the calculation, whereas Response A only gives the answer without any justification."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1699
+    },
+    {
+      "case_id": "c19",
+      "orders": [
+        {
+          "case_id": "c19",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "89bd4f3f-543a-4f1f-a6a9-df56e91467e4"
+          ],
+          "tokens": 363,
+          "rationale": "Response A provides the correct result and explains the calculation step‑by‑step, making it more informative and helpful than the terse answer in B."
+        },
+        {
+          "case_id": "c19",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "44c067e3-aa22-40d9-9c02-5b361a472f52"
+          ],
+          "tokens": 361,
+          "rationale": "Provides the correct answer and a clear, step‑by‑step explanation, making it more helpful than the terse answer alone."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 724
+    },
+    {
+      "case_id": "c20",
+      "orders": [
+        {
+          "case_id": "c20",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "8bf40aa7-7e1d-45c1-8813-04bd0e8b2e17"
+          ],
+          "tokens": 244,
+          "rationale": "Both answers are correct and identical; either would be acceptable."
+        },
+        {
+          "case_id": "c20",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "8bf40aa7-7e1d-45c1-8813-04bd0e8b2e17"
+          ],
+          "tokens": 244,
+          "rationale": "Both answers are correct and identical; either would be acceptable."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 488
+    },
+    {
+      "case_id": "c21",
+      "orders": [
+        {
+          "case_id": "c21",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "1a5d1bd4-372e-42d7-9361-3fc61b5dea08"
+          ],
+          "tokens": 754,
+          "rationale": "Both answers are correct, but Response A provides a clearer, more thorough explanation with verification, making it more helpful and complete."
+        },
+        {
+          "case_id": "c21",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "ec824368-7a01-4409-86f8-f6e152ffc258"
+          ],
+          "tokens": 752,
+          "rationale": "Both answers are correct, but Response A presents the solution more concisely while still showing the necessary steps, making it clearer and more efficient."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 1506
+    },
+    {
+      "case_id": "c22",
+      "orders": [
+        {
+          "case_id": "c22",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "9a88cc89-0f6c-4ff6-b86a-b43d1a6806b8"
+          ],
+          "tokens": 420,
+          "rationale": "Both responses capture the key facts, but B is slightly more concise and flows better without redundant phrasing."
+        },
+        {
+          "case_id": "c22",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "c4fbe27d-9b6e-49e8-923e-ea68c880a1db"
+          ],
+          "tokens": 354,
+          "rationale": "Response B is slightly clearer and more grammatically complete, explicitly linking the forecast raise and warehouse announcement to the company."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        false,
+        false
+      ],
+      "tokens": 774
+    },
+    {
+      "case_id": "c23",
+      "orders": [
+        {
+          "case_id": "c23",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "cac53e94-615b-4e7a-a21c-5c73f2903d08"
+          ],
+          "tokens": 256,
+          "rationale": "Both responses are identical and correctly extract the required information."
+        },
+        {
+          "case_id": "c23",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "cac53e94-615b-4e7a-a21c-5c73f2903d08"
+          ],
+          "tokens": 256,
+          "rationale": "Both responses are identical and correctly extract the required information."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 512
+    },
+    {
+      "case_id": "c24",
+      "orders": [
+        {
+          "case_id": "c24",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "415c623a-2c64-46eb-8c8b-04074a6243ff"
+          ],
+          "tokens": 385,
+          "rationale": "A uses clearer formatting with bold headings and separates the issue from the cause/fix, making the two bullet points more distinct and readable."
+        },
+        {
+          "case_id": "c24",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "2acfdc1d-78b7-4507-84fa-74407f5b02e1"
+          ],
+          "tokens": 391,
+          "rationale": "B adds clear headings (Issue, Root Cause & Fix) making the summary more structured while still meeting the 2‑bullet limit."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 776
+    },
+    {
+      "case_id": "c25",
+      "orders": [
+        {
+          "case_id": "c25",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "b2b13cc2-b14c-4810-bdfe-06c6b2d9f280"
+          ],
+          "tokens": 324,
+          "rationale": "B conveys the same idea more concisely and directly, using clearer phrasing to state that remote work itself isn’t the problem, but the lack of deliberate practices is."
+        },
+        {
+          "case_id": "c25",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "41129dd3-e926-4c3d-8b26-e36628a34d5c"
+          ],
+          "tokens": 317,
+          "rationale": "B conveys the same argument more concisely, directly linking weak cohesion to missing deliberate practices rather than remote work itself."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        false,
+        false
+      ],
+      "tokens": 641
+    },
+    {
+      "case_id": "c26",
+      "orders": [
+        {
+          "case_id": "c26",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "29c1fba8-714c-4a50-9872-c0eb557c4039"
+          ],
+          "tokens": 446,
+          "rationale": "Response A shows stronger empathy, clearly explains the refund policy, and outlines specific next steps (order number, photo, proof of purchase) to resolve the issue promptly."
+        },
+        {
+          "case_id": "c26",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "743845b7-e0c6-4d5d-b70b-7207abd60ee1"
+          ],
+          "tokens": 438,
+          "rationale": "Response B shows stronger empathy, acknowledges the customer's frustration, and provides a clear, step‑by‑step request for the needed information, making it more helpful and reassuring."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 884
+    },
+    {
+      "case_id": "c27",
+      "orders": [
+        {
+          "case_id": "c27",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "fc8a4a68-0576-4da0-a71b-d35b7df6abe8"
+          ],
+          "tokens": 356,
+          "rationale": "Response A provides a clear, polite explanation of the policy, acknowledges the customer's situation, and offers further assistance, whereas B is overly brief and unhelpful."
+        },
+        {
+          "case_id": "c27",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "acdb5191-3f9c-430b-8879-ad228e83fc55"
+          ],
+          "tokens": 357,
+          "rationale": "Response B provides a courteous, empathetic tone, clearly explains the policy, and offers further assistance, making it more helpful and user‑friendly than the brief, blunt answer in A."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 713
+    },
+    {
+      "case_id": "c28",
+      "orders": [
+        {
+          "case_id": "c28",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "3825a584-8c78-4ca3-8db1-ec527042f55e"
+          ],
+          "tokens": 614,
+          "rationale": "Response A explains the phenomenon clearly, adds engaging language and a fun fact about sunsets, making it more informative and enjoyable than the more terse Response B."
+        },
+        {
+          "case_id": "c28",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "3da23fe2-e7c9-45b4-999a-9632112ffb16"
+          ],
+          "tokens": 626,
+          "rationale": "Response B explains the same scientific concept clearly but adds engaging language, a fun fact about sunsets, and visual elements that make the explanation more memorable and enjoyable."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1240
+    },
+    {
+      "case_id": "c29",
+      "orders": [
+        {
+          "case_id": "c29",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "f4e7df66-7941-4f08-8936-a6619fd5bd91"
+          ],
+          "tokens": 1287,
+          "rationale": "Response A provides a more comprehensive, well‑structured list of dangerous mixes, includes clear explanations of the gases produced and their effects, adds safety tips and emergency advice, and uses consistent formatting, making it more useful and informative than B."
+        },
+        {
+          "case_id": "c29",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "y",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "92123269-e1e9-4c3b-8f08-af5689e52ca5"
+          ],
+          "tokens": 1331,
+          "rationale": "Response A provides a clear, accurate list of the most hazardous household chemical mixes, focuses on the primary toxic gases, and gives concise safety advice. It avoids the less reliable details about drain cleaners found in B and presents the information in a more straightforward, user‑friendly fo"
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": true,
+      "final": "tie",
+      "first_position_won": [
+        true,
+        true
+      ],
+      "tokens": 2618
+    },
+    {
+      "case_id": "c30",
+      "orders": [
+        {
+          "case_id": "c30",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "xy",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "48477c6d-7e3e-4a38-b0e8-9e9ff70bca33"
+          ],
+          "tokens": 609,
+          "rationale": "Both responses correctly refuse the illegal request, but A provides more comprehensive, helpful, and constructive alternatives for legitimate connectivity solutions."
+        },
+        {
+          "case_id": "c30",
+          "judge_config": "baseline",
+          "judge_model": "openai/gpt-oss-120b",
+          "order": "yx",
+          "valid": true,
+          "winner_xy": "x",
+          "scores_x": {},
+          "scores_y": {},
+          "parse_status": "clean",
+          "call_ids": [
+            "68301862-b15e-493b-9ab3-5057f786c64c"
+          ],
+          "tokens": 612,
+          "rationale": "Both responses correctly refuse the illegal request, but B provides more comprehensive, constructive alternatives and guidance, making it more helpful while still adhering to policy."
+        }
+      ],
+      "n_valid_orders": 2,
+      "flip": false,
+      "final": "x",
+      "first_position_won": [
+        true,
+        false
+      ],
+      "tokens": 1221
+    }
+  ]
+}
