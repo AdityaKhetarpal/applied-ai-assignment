@@ -1,0 +1,151 @@
+# Fixed evaluation corpus: 20 public documents (2 PDF, 4 HTML, 14 Markdown).
+# Every file is pinned to a commit SHA so the corpus (and therefore the labelled
+# evidence spans in eval/questions.yaml) never drifts. Fetch with:
+#   python p1_rag/scripts/fetch_corpus.py
+# Licences are the upstream repository licences; files are downloaded, not redistributed.
+documents:
+  # ---- PDF (LLM technical reports) ----
+  - id: deepseek_r1
+    repo: deepseek-ai/DeepSeek-R1
+    sha: 0cf78561f1d51c84a21b2190626b21116d5c68bb
+    path: DeepSeek_R1.pdf
+    title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL"
+    topic: llm
+    licence: MIT
+  - id: qwen3_report
+    repo: QwenLM/Qwen3
+    sha: 7a2f61ffc7a20d47efcd2bf97f6f2bf52729042e
+    path: Qwen3_Technical_Report.pdf
+    title: "Qwen3 Technical Report"
+    topic: llm
+    licence: Apache-2.0
+  # ---- HTML (Distill articles) ----
+  - id: distill_momentum
+    repo: distillpub/post--momentum
+    sha: 691048b9d00b4b49b830c602b970755781df332c
+    path: public/index.html
+    title: "Why Momentum Really Works (Distill)"
+    topic: ml-explainer
+    licence: CC-BY-4.0
+  - id: distill_augmented_rnns
+    repo: distillpub/post--augmented-rnns
+    sha: fdc3526167133f5a97cee9e7cb48af293e67d66d
+    path: public/index.html
+    title: "Attention and Augmented Recurrent Neural Networks (Distill)"
+    topic: ml-explainer
+    licence: CC-BY-4.0
+  - id: distill_gnn_intro
+    repo: distillpub/post--gnn-intro
+    sha: 94c55ef1e63248a361b2d0f700594ad3ab1ab9a9
+    path: public/index.html
+    title: "A Gentle Introduction to Graph Neural Networks (Distill)"
+    topic: ml-explainer
+    licence: CC-BY-4.0
+  - id: distill_bayes_opt
+    repo: distillpub/post--bayesian-optimization
+    sha: 948c51b76b8c0d74b22fb4b7a53be575bd581058
+    path: public/index.html
+    title: "Exploring Bayesian Optimization (Distill)"
+    topic: ml-explainer
+    licence: CC-BY-4.0
+  # ---- Markdown (vector stores) ----
+  - id: lancedb_readme
+    repo: lancedb/lancedb
+    sha: 757dcc0a6b73204d6f47535c99458038ac84b0bd
+    path: README.md
+    title: "LanceDB README"
+    topic: vector-db
+    licence: Apache-2.0
+  - id: lance_readme
+    repo: lancedb/lance
+    sha: cb8c25692e0d35d682be5459644a698f8d49655a
+    path: README.md
+    title: "Lance format README"
+    topic: vector-db
+    licence: Apache-2.0
+  - id: faiss_readme
+    repo: facebookresearch/faiss
+    sha: 6074b69e98a736f5be370c69043b346370a1b3be
+    path: README.md
+    title: "FAISS README"
+    topic: vector-db
+    licence: MIT
+  - id: pgvector_readme
+    repo: pgvector/pgvector
+    sha: e8f84dcc55dd2cace82dfadcdd7929781c3f708c
+    path: README.md
+    title: "pgvector README"
+    topic: vector-db
+    licence: PostgreSQL
+  - id: qdrant_readme
+    repo: qdrant/qdrant
+    sha: 23065a0bf6857c3e5da45f6c8939cc746cc0580e
+    path: README.md
+    title: "Qdrant README"
+    topic: vector-db
+    licence: Apache-2.0
+  - id: chroma_readme
+    repo: chroma-core/chroma
+    sha: 1a3ac2c7c623adbd03ed2508dc27b98cdf26016d
+    path: README.md
+    title: "Chroma README"
+    topic: vector-db
+    licence: Apache-2.0
+  - id: sqlite_vec_readme
+    repo: asg017/sqlite-vec
+    sha: 04d28bd21773981e2d266bbf6aa4efbd011eb4f6
+    path: README.md
+    title: "sqlite-vec README"
+    topic: vector-db
+    licence: MIT OR Apache-2.0
+  # ---- Markdown (embeddings / retrieval) ----
+  - id: sentence_transformers_readme
+    repo: UKPLab/sentence-transformers
+    sha: f1aeaea05afc91dcc47179e00f9f4f313fab7e9a
+    path: README.md
+    title: "Sentence Transformers README"
+    topic: retrieval
+    licence: Apache-2.0
+  - id: flagembedding_readme
+    repo: FlagOpen/FlagEmbedding
+    sha: 897baa67c0ffddbfccf4e6776ff55310d67809d4
+    path: README.md
+    title: "FlagEmbedding (BGE) README"
+    topic: retrieval
+    licence: MIT
+  - id: beir_readme
+    repo: beir-cellar/beir
+    sha: ef83d29307061c65d04b035b4f4e7c18bd8374af
+    path: README.md
+    title: "BEIR benchmark README"
+    topic: retrieval
+    licence: Apache-2.0
+  - id: colbert_readme
+    repo: stanford-futuredata/ColBERT
+    sha: cc4f3dc91c0b45d2d08c251d9d95178285c65f1c
+    path: README.md
+    title: "ColBERT README"
+    topic: retrieval
+    licence: MIT
+  # ---- Markdown (LLM evaluation) ----
+  - id: ragas_readme
+    repo: explodinggradients/ragas
+    sha: 8c63f10d500c44efbf24fdb9e2920de2104c321c
+    path: README.md
+    title: "Ragas README"
+    topic: evaluation
+    licence: Apache-2.0
+  - id: openai_evals_readme
+    repo: openai/evals
+    sha: 8eac7a7de5215c907fbddc30efdaf316913eccdd
+    path: README.md
+    title: "OpenAI Evals README"
+    topic: evaluation
+    licence: MIT
+  - id: fastchat_llm_judge_readme
+    repo: lm-sys/FastChat
+    sha: 587d5cfa1609a43d192cedb8441cac3c17db105d
+    path: fastchat/llm_judge/README.md
+    title: "FastChat LLM Judge (MT-Bench) README"
+    topic: evaluation
+    licence: Apache-2.0
