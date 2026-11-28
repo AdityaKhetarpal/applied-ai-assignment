@@ -34,8 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer>
           <div className="wrap">
             <span>
-              Problem 1 of an applied AI/ML take-home. Its companion,{" "}
-              <a href="https://llm-judge-bias.vercel.app">the LLM-as-judge pipeline</a>, is a separate project.
+              Companion project:{" "}
+              <a href="https://llm-judge-bias.vercel.app">the LLM-as-judge pipeline</a>.
             </span>
             <span>Corpus: 20 public documents pinned to commit SHAs, under their upstream licences (MIT, Apache-2.0, CC-BY-4.0 and others; listed on How it works).</span>
             <span>
