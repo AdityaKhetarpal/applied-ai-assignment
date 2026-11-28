@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Plain CSS only (no Tailwind), so no extra CSS processing rules are needed.
+// Tailwind v4 runs through PostCSS (postcss.config.mjs); no extra Next options are needed.
 const nextConfig: NextConfig = {};
 
 export default nextConfig;

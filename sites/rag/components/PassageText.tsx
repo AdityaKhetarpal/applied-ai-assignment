@@ -1,8 +1,9 @@
 import type { Passage } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
 // Passage text with the hand-labelled evidence marked. With `around`, only a window of text near the first
 // evidence span is shown, so a 2,000-character chunk fits on screen.
-export default function PassageText({ p, around }: { p: Passage; around?: number }) {
+export default function PassageText({ p, around, className }: { p: Passage; around?: number; className?: string }) {
   const t = p.text;
   const spans = [...p.evidence].sort((a, b) => a[0] - b[0]);
   let from = 0, to = t.length;
@@ -28,7 +29,7 @@ export default function PassageText({ p, around }: { p: Passage; around?: number
   });
   if (i < to) parts.push(t.slice(i, to));
   return (
-    <p className="ptext">
+    <p className={cn("text-[15px] leading-relaxed [overflow-wrap:anywhere]", className)}>
       {from > 0 && "… "}
       {parts}
       {to < t.length && " …"}
@@ -46,7 +47,9 @@ export function CitedText({ text, prefix, active }: { text: string; prefix: stri
         if (!m) return <span key={i}>{b}</span>;
         const n = +m[1];
         return (
-          <a key={i} className={`cite${active === n ? " on" : ""}`} href={`#${prefix}-p${n}`} aria-label={`Source passage ${n}`}>
+          <a key={i} href={`#${prefix}-p${n}`} aria-label={`Source passage ${n}`}
+            className={cn("mx-0.5 inline-grid size-[1.45em] translate-y-[-0.08em] place-items-center rounded-full border-2 border-mark-ink align-middle text-[0.72em] font-extrabold leading-none text-mark-ink no-underline transition-colors hover:bg-mark-ink hover:text-white",
+              active === n && "bg-mark-ink text-white")}>
             {n}
           </a>
         );

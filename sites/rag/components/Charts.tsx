@@ -1,68 +1,83 @@
-import { S, at, pct } from "@/lib/data";
+import { Badge } from "@/components/ui/badge";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { S, at } from "@/lib/data";
 
-// Hit rate at k: the share of the 25 answerable questions whose labelled evidence is in the top k passages.
-export function HitBars() {
+// Hit rate at k as stops on a line: the share of the 25 answerable questions with the evidence in the top k passages.
+export function Stops() {
   const ks = [1, 3, 5, 10];
   return (
-    <figure className="chart">
-      <figcaption className="chart-cap">Share of the 25 answerable questions with the evidence in the top k passages</figcaption>
-      <ol className="bars">
+    <figure>
+      <figcaption className="text-[15px] text-muted-foreground">Share of the 25 answerable questions with the evidence in the top k passages</figcaption>
+      <ol className="mt-6 ml-3 border-l-[6px] border-mark">
         {ks.map((k) => {
-          const m = at(k);
+          const used = k === S.answers.k;
           return (
-            <li key={k} className={k === S.answers.k ? "on" : undefined}>
-              <span className="bar-k">Top {k}{k === S.answers.k ? ", used" : ""}</span>
-              <span className="bar-track"><i style={{ width: `${m.hit * 100}%` }} /></span>
-              <span className="bar-v">{pct(m.hit)}</span>
+            <li key={k} className="relative pb-6 pl-7 last:pb-0">
+              <span aria-hidden className={`absolute top-1 -left-[15px] size-6 rounded-full border-[5px] bg-white ${used ? "border-foreground" : "border-mark"}`} />
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="w-16 text-[17px] font-bold">Top {k}</span>
+                <span className="tabular text-[26px] font-extrabold leading-none"><NumberTicker value={Math.round(at(k).hit * 100)} />%</span>
+                {used && <Badge className="rounded-full bg-foreground px-2.5 text-[13px] text-background">The model reads these</Badge>}
+              </div>
             </li>
           );
         })}
       </ol>
-      <p className="source">
-        Relevant means a chunk covers at least half of a hand-labelled evidence quote. Source: <code>p1_rag/results/retrieval_metrics.json</code>.
+      <p className="mt-5 text-[13px] text-muted-foreground">
+        Relevant means a chunk covers at least half of a hand-labelled evidence quote. Source: <code className="font-mono">p1_rag/results/retrieval_metrics.json</code>.
       </p>
     </figure>
   );
 }
 
 const LO = 0.45, HI = 0.9;
-const f = (v: number) => (v - LO) / (HI - LO);
-const x = (v: number) => `${f(v) * 100}%`;
-// Overlays span the plot column only, which starts after the label column (--lab).
-const ox = (v: number) => `calc(var(--lab) + (100% - var(--lab)) * ${f(v).toFixed(4)})`;
+const X = (v: number) => `${(((v - LO) / (HI - LO)) * 100).toFixed(2)}%`;
 
-// Top-1 cosine similarity for every question, against the refusal threshold.
-export function GateLine() {
-  const answerable = S.top1_scores.answerable.map((r) => r.top1);
-  const near = S.top1_scores.unanswerable.map((r) => r.top1);
-  const off = S.offtopic.rows.map((r) => r.top1_score);
-  const rows: [string, number[], string][] = [
-    [`On-topic, answerable (${answerable.length})`, answerable, "d-ans"],
-    [`On-topic, but the documents don't say (${near.length})`, near, "d-near"],
-    [`Off-topic (${off.length})`, off, "d-off"],
+// Top-1 cosine similarity for every question, against the refusal threshold, drawn as three short lines of stops.
+// Plain HTML positioned in percent, so it keeps full-size labels at any width.
+export function GateStrip() {
+  const min = S.answers.min_score;
+  const rows: { label: string; vals: number[]; kind: "ans" | "near" | "off" }[] = [
+    { label: `On-topic, answerable (${S.top1_scores.answerable.length})`, vals: S.top1_scores.answerable.map((r) => r.top1), kind: "ans" },
+    { label: `On-topic, but the documents don’t say (${S.top1_scores.unanswerable.length})`, vals: S.top1_scores.unanswerable.map((r) => r.top1), kind: "near" },
+    { label: `Off-topic (${S.offtopic.rows.length})`, vals: S.offtopic.rows.map((r) => r.top1_score), kind: "off" },
   ];
-  const ticks = [0.5, 0.7, 0.8, 0.9];   // 0.60 is labelled on the threshold line itself
+  const line = { ans: "bg-mark", near: "bg-foreground", off: "bg-branch" } as const;
+  const dot = { ans: "size-3.5 border-[3px] border-foreground", near: "size-4 border-4 border-foreground", off: "size-4 border-4 border-branch-ink" } as const;
   return (
-    <figure className="chart gate">
-      <figcaption className="chart-cap">How close the best passage was to each question (cosine similarity of the top match)</figcaption>
-      <div className="gate-plot">
-        <div className="gate-zone" style={{ width: `calc((100% - var(--lab)) * ${f(S.answers.min_score).toFixed(4)})` }}><span>Refused before any model call</span></div>
-        <div className="gate-line" style={{ left: ox(S.answers.min_score) }}><span>{S.answers.min_score.toFixed(2)}</span></div>
-        {rows.map(([label, vals, cls]) => (
-          <div className="gate-row" key={label}>
-            <span className="gate-label">{label}</span>
-            <div className="gate-track" role="img" aria-label={`${label}: scores from ${Math.min(...vals).toFixed(2)} to ${Math.max(...vals).toFixed(2)}`}>
-              {vals.map((v, i) => <i key={i} className={cls} style={{ left: x(v) }} />)}
-            </div>
-          </div>
-        ))}
-        <div className="gate-axis" aria-hidden="true">
-          {ticks.map((t) => <span key={t} style={{ left: ox(t) }}>{t.toFixed(1)}</span>)}
+    <figure>
+      <figcaption className="text-[15px] text-muted-foreground">How close the best passage was to each question (cosine similarity of the top match)</figcaption>
+      <div className="relative mt-5 pt-8 pb-7">
+        <div aria-hidden className="absolute top-0 bottom-7 left-0 rounded-l-[10px] bg-branch/[0.07]" style={{ width: X(min) }} />
+        <div aria-hidden className="absolute top-0 bottom-7 border-l-[3px] border-dashed border-branch" style={{ left: X(min) }} />
+        <p aria-hidden className="absolute top-1 left-2 text-[12px] font-bold text-branch-ink sm:text-[13px]"><span className="sm:hidden">Refused</span><span className="hidden sm:inline">Refused before any model call</span></p>
+        <p aria-hidden className="absolute top-1 pl-2 text-[12px] font-bold text-branch-ink sm:text-[13px]" style={{ left: X(min) }}>{min.toFixed(2)}</p>
+        <ul className="relative space-y-5">
+          {rows.map((r) => {
+            const lo = Math.min(...r.vals), hi = Math.max(...r.vals);
+            return (
+              <li key={r.label} role="img" aria-label={`${r.label}: best-match scores from ${lo.toFixed(2)} to ${hi.toFixed(2)}`}>
+                <p aria-hidden className={`text-[14px] font-semibold ${r.kind === "off" ? "pl-2" : ""}`} style={r.kind === "off" ? undefined : { paddingLeft: `calc(${X(min)} + 0.75rem)` }}>{r.label}</p>
+                <div aria-hidden className="relative mt-2 h-5">
+                  <span className={`absolute top-1/2 h-[5px] -translate-y-1/2 rounded-full ${line[r.kind]}`}
+                    style={{ left: `calc(${X(lo)} - 8px)`, width: `calc(${X(hi)} - ${X(lo)} + 16px)` }} />
+                  {r.vals.map((v, i) => (
+                    <span key={i} className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ${dot[r.kind]}`} style={{ left: X(v) }} />
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <div aria-hidden className="absolute right-0 bottom-0 left-0 h-5">
+          {[0.5, 0.7, 0.8, 0.9].map((t) => (
+            <span key={t} className={`tabular absolute text-[12px] text-muted-foreground ${t === 0.9 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: X(t) }}>{t.toFixed(1)}</span>
+          ))}
         </div>
       </div>
-      <p className="source">
-        The 3 near-miss questions scored above the threshold, so the gate let them through and the model&apos;s own rule refused them (it must reply
-        NO_ANSWER when the passages don&apos;t contain the answer). Source: <code>retrieval_metrics.json</code>, <code>offtopic_probe.json</code>.
+      <p className="mt-3 text-[13px] text-muted-foreground">
+        The 3 near-miss questions scored above the threshold, so the gate let them through and the model’s own rule refused them (it must reply NO_ANSWER when the
+        passages don’t contain the answer). Source: <code className="font-mono">retrieval_metrics.json</code>, <code className="font-mono">offtopic_probe.json</code>.
       </p>
     </figure>
   );
