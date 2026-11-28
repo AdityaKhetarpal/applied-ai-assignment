@@ -100,7 +100,7 @@ export default function CaseBrowser({ cases }: { cases: Case[] }) {
         <div className="mt-6 grid gap-3 md:grid-cols-2">
           {(["v1", "v2"] as const).map((v) => (
             <section key={v} className="rounded-xl border bg-card p-4">
-              <h3 className="flex items-baseline justify-between gap-3 font-medium">Prompt {v}<span className="font-mono text-[13px] font-normal text-muted-foreground">{v === "v1" ? c.v1_words : c.v2_words} words</span></h3>
+              <h3 className="flex items-baseline justify-between gap-3 font-medium">{v} answer<span className="font-mono text-[13px] font-normal text-muted-foreground">{v === "v1" ? c.v1_words : c.v2_words} words</span></h3>
               <p className="mt-2 whitespace-pre-wrap break-words text-[15px] leading-relaxed">{v === "v1" ? c.v1 : c.v2}</p>
             </section>
           ))}
@@ -113,12 +113,12 @@ export default function CaseBrowser({ cases }: { cases: Case[] }) {
             {c.baseline.orders.map((o) => <Verdict key={o.order} o={o} who="naive" />)}
           </div>
           <div className="grid content-start gap-2">
-            <p className="text-[15px]"><span className="font-medium">Fixed judge:</span> {m.flip ? "the orders disagreed, so it counts as a tie" : "same verdict in both orders"}. Final: {finalName(m.final)}.</p>
+            <p className="text-[15px]"><span className="font-medium">Mitigated judge:</span> {m.flip ? "the orders disagreed, so it counts as a tie" : "same verdict in both orders"}. Final: {finalName(m.final)}.</p>
             {m.orders.map((o) => <Verdict key={o.order} o={o} who="fixed" />)}
           </div>
         </div>
 
-        <h3 className="mt-8 text-lg font-semibold">The fixed judge’s scores, averaged over both orders</h3>
+        <h3 className="mt-8 text-lg font-semibold">The mitigated judge’s scores, averaged over both orders</h3>
         <div className="mt-3 rounded-xl border bg-card">
           <Table className="text-[15px]">
             <TableHeader><TableRow><TableHead className="pl-4">Criterion</TableHead><TableHead className="text-right">v1</TableHead><TableHead className="pr-4 text-right">v2</TableHead></TableRow></TableHeader>

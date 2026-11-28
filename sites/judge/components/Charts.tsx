@@ -33,7 +33,7 @@ export function Interval() {
 // The A/B's 30 pairs as each judge called them: v1 wins, v2 wins, ties.
 export function Outcomes() {
   const B = S.baseline_position, M = S.ab.summary;
-  const rows = [{ name: "Naive judge", v1: B.wins_v1, v2: B.wins_v2, tie: B.ties }, { name: "Fixed judge", v1: M.wins_v1, v2: M.wins_v2, tie: M.ties }];
+  const rows = [{ name: "Naive judge", v1: B.wins_v1, v2: B.wins_v2, tie: B.ties }, { name: "Mitigated judge", v1: M.wins_v1, v2: M.wins_v2, tie: M.ties }];
   return (
     <div>
       <svg className="block h-[200px] w-full overflow-visible" role="img"

@@ -74,7 +74,7 @@ export default function Home() {
             <h1 id="hero-h" className="mt-3 text-balance text-[36px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[58px]">An LLM judge, tested for its own biases</h1>
             <p className="mt-5 max-w-[52ch] text-pretty text-[17px] leading-relaxed sm:text-lg">
               Shown two identical answers, a naive judge picked whichever came first: swapping the order changed its verdict on{" "}
-              <strong className="font-semibold">{B.n_flips} of {B.n_pairs} pairs</strong>, {sameText} of them word-for-word the same. Judged in both orders, the fixed
+              <strong className="font-semibold">{B.n_flips} of {B.n_pairs} pairs</strong>, {sameText} of them word-for-word the same. Judged in both orders, the mitigated
               pipeline’s final verdicts never depend on order.
             </p>
             <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
@@ -94,7 +94,7 @@ export default function Home() {
         {/* the five meters */}
         <section className="pt-16 sm:pt-24" aria-labelledby="biases">
           <SectionHead id="biases" label="Bias meters" title="Five judge biases, measured before and after">
-            <p>The same judge model with a naive prompt and then with the fixes. The answers come from another model family, so the judge isn’t grading its own.</p>
+            <p>The same judge model, first with a naive prompt, then with each bias mitigated in code. The answers come from another model family, so the judge isn’t grading its own.</p>
           </SectionHead>
           <div className="mt-8"><BiasMeters biases={biases} /></div>
         </section>
@@ -108,7 +108,7 @@ export default function Home() {
             <div>
               <p className="font-mono text-[13px] text-display-muted">Cohen’s kappa against the labels</p>
               <div className="mt-4 space-y-5">
-                {[["Naive judge", V.baseline.cohen_kappa, 3], ["Fixed judge", V.mitigated.cohen_kappa, 3]].map(([n, k]) => (
+                {[["Naive judge", V.baseline.cohen_kappa, 3], ["Mitigated judge", V.mitigated.cohen_kappa, 3]].map(([n, k]) => (
                   <div key={n as string}>
                     <div className="flex items-baseline justify-between gap-3"><span>{n}</span>
                       <span className="font-mono text-[28px] tabular">{(k as number).toFixed(3)}</span></div>
@@ -129,7 +129,7 @@ export default function Home() {
                     <li key={p.id} className="rounded-xl border border-white/12 bg-white/[0.04] p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[15px] font-medium">{PROBE[p.probe_type]}</span>
-                        <span className="flex items-center gap-2 font-mono text-[13px]"><span className="size-2 rounded-full bg-mark" aria-hidden="true" />Fixed judge: fail</span>
+                        <span className="flex items-center gap-2 font-mono text-[13px]"><span className="size-2 rounded-full bg-mark" aria-hidden="true" />Mitigated judge: fail</span>
                       </div>
                       <p className="mt-1 text-[13px] text-display-muted">Asked: {p.question}</p>
                       <p className="mt-2 text-[15px] leading-relaxed">{cut(p.output)}</p>
@@ -153,7 +153,7 @@ export default function Home() {
               <CardHeader className="px-5"><CardTitle className="text-lg font-semibold leading-snug">Confident wrong answers fooled neither judge</CardTitle>
                 <p className="text-[15px] text-muted-foreground">Both failed every wrong answer stated with authority or buried in a fluent reply. How well the score separates good from bad (AUROC):</p></CardHeader>
               <CardContent className="space-y-5 px-5">
-                {[["Naive judge", V.baseline.auroc_overall_vs_gold], ["Fixed judge", V.mitigated.auroc_overall_vs_gold]].map(([n, v]) => (
+                {[["Naive judge", V.baseline.auroc_overall_vs_gold], ["Mitigated judge", V.mitigated.auroc_overall_vs_gold]].map(([n, v]) => (
                   <div key={n as string}>
                     <div className="flex items-baseline justify-between"><span className="text-[15px]">{n}</span><span className="font-mono text-xl tabular">{(v as number).toFixed(3)}</span></div>
                     <Progress value={(((v as number) - 0.9) / 0.1) * 100} className="mt-2 h-3 bg-secondary [&>[data-slot=progress-indicator]]:bg-foreground" aria-label={`${n}: AUROC ${(v as number).toFixed(3)}`} />
@@ -214,7 +214,7 @@ export default function Home() {
           <div className="flex flex-col gap-6 rounded-2xl border bg-card p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
               <h2 id="close" className="text-balance text-[26px] font-semibold leading-tight tracking-[-0.03em] sm:text-[34px]">Every case, both orders, four verdicts</h2>
-              <p className="mt-2 text-[16px] text-muted-foreground">Both answers to each of the 30 tasks, every verdict with its stated reason, and the fixed judge’s rubric scores. All of it replays from the call log without an API key.</p>
+              <p className="mt-2 text-[16px] text-muted-foreground">Both answers to each of the 30 tasks, every verdict with its stated reason, and the mitigated judge’s rubric scores. All of it replays from the call log without an API key.</p>
             </div>
             <Button asChild className="h-12 shrink-0 rounded-full bg-mark px-6 text-base text-foreground transition-transform hover:-translate-y-px hover:bg-mark/85 active:translate-y-0">
               <Link href="/cases">Read all 30 cases <ArrowRight /></Link>

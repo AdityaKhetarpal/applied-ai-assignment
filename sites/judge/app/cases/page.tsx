@@ -5,7 +5,7 @@ import type { Case } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "All 30 cases",
-  description: "Every case in the core suite: the v1 and v2 answers, the naive and fixed judges' verdicts in both orders with their reasons, and the rubric scores.",
+  description: "Every case in the core suite: the v1 and v2 answers, the naive and mitigated judges' verdicts in both orders with their reasons, and the rubric scores.",
   alternates: { canonical: "/cases" },
 };
 
@@ -16,7 +16,7 @@ export default function Cases() {
       <h1 className="mt-2 text-[32px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[48px]">All 30 cases</h1>
       <p className="mt-4 max-w-[62ch] text-pretty text-[17px] leading-relaxed">
         False premises, facts, formatting instructions, maths, reasoning, summaries, extraction, tone and safety. For each: both prompt versions’ answers,
-        every verdict in each order with its stated reason, and the fixed judge’s scores.
+        every verdict in each order with its stated reason, and the mitigated judge’s scores.
       </p>
       <div className="mt-8"><CaseBrowser cases={casesJson as unknown as Case[]} /></div>
     </div>

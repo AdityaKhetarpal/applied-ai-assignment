@@ -42,7 +42,7 @@ export default function BiasMeters({ biases }: { biases: Bias[] }) {
           <ToggleGroup type="single" value={mode} onValueChange={(v) => v && setMode(v as "naive" | "fixed")} variant="outline"
             aria-labelledby="judge-switch" className="w-full rounded-full bg-card sm:w-auto">
             <ToggleGroupItem value="naive" className="h-11 flex-1 px-6 hover:bg-secondary data-[spacing=0]:first:rounded-l-full data-[state=on]:bg-foreground data-[state=on]:text-background sm:flex-none">Naive</ToggleGroupItem>
-            <ToggleGroupItem value="fixed" className="h-11 flex-1 px-6 hover:bg-secondary data-[spacing=0]:last:rounded-r-full data-[state=on]:bg-mark data-[state=on]:text-foreground sm:flex-none">Fixed</ToggleGroupItem>
+            <ToggleGroupItem value="fixed" className="h-11 flex-1 px-6 hover:bg-secondary data-[spacing=0]:last:rounded-r-full data-[state=on]:bg-mark data-[state=on]:text-foreground sm:flex-none">Mitigated</ToggleGroupItem>
           </ToggleGroup>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function BiasMeters({ biases }: { biases: Bias[] }) {
         {biases.map((b) => <Dial key={b.label} b={b} v={mode === "naive" ? b.before : b.after} />)}
       </div>
       <p className="mt-3 text-sm text-muted-foreground" aria-live="polite">
-        Showing the {mode} judge. {mode === "fixed" ? "In final verdicts the order flip is 0%: the 2 pairs whose orders disagreed were scored as ties." : "Switch to Fixed to see each bias after its fix."}
+        Showing the {mode === "fixed" ? "mitigated" : "naive"} judge. {mode === "fixed" ? "In final verdicts the order flip is 0%: the 2 pairs whose orders disagreed were scored as ties." : "Switch to Mitigated to see each bias after its fix."}
       </p>
     </div>
   );
