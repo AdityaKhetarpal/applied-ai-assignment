@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const FILTERS = [
   ["all", "All 30"],
-  ["flipped", "Order flipped it"],
+  ["flipped", "Order flipped"],
   ["decisive", "Clear winner"],
 ] as const;
 type Filter = (typeof FILTERS)[number][0];
@@ -91,7 +91,7 @@ export default function CaseBrowser({ cases }: { cases: Case[] }) {
       </div>
 
       <article ref={detail} className="min-w-0 scroll-mt-24" aria-live="polite">
-        <p className="label">Case {c.id.replace("c", "")} · {(CATEGORY[c.category] ?? c.category).toLowerCase()}</p>
+        <p className="label">Case {c.id.replace("c", "")} · {CATEGORY[c.category] ?? c.category}</p>
         <h2 className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-[28px]">{c.input}</h2>
         <p className="mt-3 text-[15px] text-muted-foreground">System prompt: “{c.system_prompt}”</p>
         {c.expected && <p className="mt-3 rounded-lg border bg-card px-4 py-3 text-[15px]"><span className="label block">Reference answer</span>{c.expected}</p>}

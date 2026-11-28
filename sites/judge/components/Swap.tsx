@@ -27,7 +27,7 @@ export default function Swap({ c }: { c: Case }) {
     <div className="overflow-hidden rounded-xl border bg-card">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
         <span className="label">Case {c.id.replace("c", "")} · swap test</span>
-        <span className="flex items-center gap-2 font-mono text-[13px]"><span className="size-2 rounded-full bg-mark motion-safe:animate-pulse" aria-hidden="true" />live</span>
+        <span className="flex items-center gap-2 font-mono text-[13px]"><span className="size-2 rounded-full bg-mark" aria-hidden="true" />real verdicts</span>
       </div>
       <div className="px-4 py-4 sm:px-5">
         <p className="label">Task given to both prompts</p>

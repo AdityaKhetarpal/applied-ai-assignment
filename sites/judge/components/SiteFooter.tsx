@@ -13,9 +13,8 @@ export default function SiteFooter() {
   return (
     <footer className="mt-24 border-t bg-card">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
-        <div className="col-span-2 max-w-xs md:col-span-1">
+        <div className="col-span-2 md:col-span-1">
           <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 font-semibold transition-opacity hover:opacity-80"><Mark />LLM-as-judge</Link>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Problem 2 of an applied AI take-home: a judge pipeline whose biases are measured before and after each fix.</p>
         </div>
         {COLS.map((c) => (
           <div key={c.h}>
@@ -34,8 +33,10 @@ export default function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="mx-auto max-w-6xl border-t px-5 py-5 text-[13px] text-muted-foreground sm:px-8">
-        © 2026 Aditya Khetarpal · Models served by Groq: qwen/qwen3.8-27b generates, openai/gpt-oss-120b judges. Every prompt and raw verdict is in the call log.
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <p className="border-t py-5 text-[13px] text-muted-foreground">
+          © 2026 Aditya Khetarpal · Models served by Groq: qwen/qwen3.8-27b generates, openai/gpt-oss-120b judges. Every prompt and raw verdict is in the call log.
+        </p>
       </div>
     </footer>
   );

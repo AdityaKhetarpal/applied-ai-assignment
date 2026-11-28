@@ -22,6 +22,9 @@ const ROLE: Record<string, string> = {
   judge_same_family: "Same-family judge, self-preference test", judge_alt_family: "Second cross-family judge, self-preference test",
 };
 
+const ROLE_ORDER = ["generator", "judge", "alt_generator", "judge_same_family", "judge_alt_family"];
+const byRole = (a: { role: string }, b: { role: string }) => (ROLE_ORDER.indexOf(a.role) + 1 || 99) - (ROLE_ORDER.indexOf(b.role) + 1 || 99);
+
 const SECTIONS = [["rubric", "The rubric"], ["modes", "Two ways of judging"], ["fixes", "Each bias and its fix"], ["models", "Models and tokens"], ["limits", "Limits"], ["run", "Run it"]];
 
 function H({ id, children }: { id: string; children: React.ReactNode }) {
@@ -30,6 +33,7 @@ function H({ id, children }: { id: string; children: React.ReactNode }) {
 
 export default function Method() {
   const R = S.rubric;
+  const CALLS = [...S.calls].sort(byRole);
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
       <p className="label">Method</p>
@@ -98,7 +102,7 @@ export default function Method() {
           set the sample sizes, so everything fits one day’s budget.
         </p>
         <ul className="mt-5 grid gap-3 sm:hidden">
-          {S.calls.map((t) => (
+          {CALLS.map((t) => (
             <li key={t.role} className="rounded-xl border bg-card p-4">
               <p className="font-medium leading-snug">{ROLE[t.role] ?? t.role}</p>
               <p className="mt-1 font-mono text-[13px] text-muted-foreground">{t.model}</p>
@@ -115,7 +119,7 @@ export default function Method() {
             <Table className="min-w-[620px] text-[14px]">
               <TableHeader><TableRow><TableHead className="pl-4">Role</TableHead><TableHead>Model</TableHead><TableHead className="text-right">Calls</TableHead><TableHead className="text-right">Prompt tokens</TableHead><TableHead className="pr-4 text-right">Completion tokens</TableHead></TableRow></TableHeader>
               <TableBody>
-                {S.calls.map((t) => (
+                {CALLS.map((t) => (
                   <TableRow key={t.role}><TableCell className="whitespace-normal pl-4">{ROLE[t.role] ?? t.role}</TableCell><TableCell className="font-mono text-[13px]">{t.model}</TableCell>
                     <TableCell className="text-right tabular">{t.calls.toLocaleString("en-US")}</TableCell><TableCell className="text-right tabular">{t.prompt.toLocaleString("en-US")}</TableCell>
                     <TableCell className="pr-4 text-right tabular">{t.completion.toLocaleString("en-US")}</TableCell></TableRow>
@@ -124,7 +128,7 @@ export default function Method() {
             </Table>
           </div>
         </div>
-        <p className="mt-3 text-[14px] text-muted-foreground">Every Problem 2 call is in <code className="font-mono">logs/llm_calls.jsonl</code>, including development calls and one abandoned generation run (a 600-token cap, replaced by 1,200).</p>
+        <p className="mt-3 text-[14px] text-muted-foreground">Every generator and judge call is in <code className="font-mono">logs/llm_calls.jsonl</code>, including development calls and one abandoned generation run (a 600-token cap, replaced by 1,200).</p>
       </section>
 
       <section className="pt-16">

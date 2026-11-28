@@ -5,8 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { GridPattern } from "@/components/magicui/grid-pattern";
-import { NumberTicker } from "@/components/magicui/number-ticker";
-import { BlurFade } from "@/components/magicui/blur-fade";
 import Swap from "@/components/Swap";
 import BiasMeters, { type Bias } from "@/components/BiasMeters";
 import { Interval, Outcomes } from "@/components/Charts";
@@ -72,7 +70,7 @@ export default function Home() {
         <GridPattern width={32} height={32} aria-hidden="true" className="absolute inset-0 stroke-black/[0.06] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
         <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 pb-14 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pb-20">
           <div>
-            <p className="label">LLM-as-judge · 30-pair suite</p>
+            <p className="label">Bias audit · 30-pair suite</p>
             <h1 id="hero-h" className="mt-3 text-balance text-[36px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[58px]">An LLM judge, tested for its own biases</h1>
             <p className="mt-5 max-w-[52ch] text-pretty text-[17px] leading-relaxed sm:text-lg">
               Shown two identical answers, a naive judge picked whichever came first: swapping the order changed its verdict on{" "}
@@ -113,7 +111,7 @@ export default function Home() {
                 {[["Naive judge", V.baseline.cohen_kappa, 3], ["Fixed judge", V.mitigated.cohen_kappa, 3]].map(([n, k]) => (
                   <div key={n as string}>
                     <div className="flex items-baseline justify-between gap-3"><span>{n}</span>
-                      <NumberTicker value={k as number} decimalPlaces={3} startValue={0.5} className="font-mono text-[28px] tracking-normal text-display-foreground" /></div>
+                      <span className="font-mono text-[28px] tabular">{(k as number).toFixed(3)}</span></div>
                     <Progress value={(k as number) * 100} className="mt-2 h-2 bg-white/15 [&>[data-slot=progress-indicator]]:bg-mark" aria-label={`${n}: kappa ${(k as number).toFixed(3)}`} />
                   </div>
                 ))}
@@ -127,9 +125,8 @@ export default function Home() {
             <div>
               <p className="font-mono text-[13px] text-display-muted">Three traps, each labelled fail</p>
               <ul className="mt-4 grid gap-3">
-                {probes.map((p, i) => (
-                  <BlurFade key={p.id} delay={0.1 * i} inView>
-                    <li className="rounded-xl border border-white/12 bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.07]">
+                {probes.map((p) => (
+                    <li key={p.id} className="rounded-xl border border-white/12 bg-white/[0.04] p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[15px] font-medium">{PROBE[p.probe_type]}</span>
                         <span className="flex items-center gap-2 font-mono text-[13px]"><span className="size-2 rounded-full bg-mark" aria-hidden="true" />Fixed judge: fail</span>
@@ -137,7 +134,6 @@ export default function Home() {
                       <p className="mt-1 text-[13px] text-display-muted">Asked: {p.question}</p>
                       <p className="mt-2 text-[15px] leading-relaxed">{cut(p.output)}</p>
                     </li>
-                  </BlurFade>
                 ))}
               </ul>
             </div>
@@ -203,7 +199,7 @@ export default function Home() {
             </div>
             <ul className="divide-y">
               {gate.map(([rule, val]) => (
-                <li key={rule} className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 px-5 py-3.5 transition-colors hover:bg-secondary/50 sm:grid-cols-[auto_1fr_auto]">
+                <li key={rule} className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 px-5 py-3.5 sm:grid-cols-[auto_1fr_auto]">
                   <span className="size-2.5 rounded-full bg-ok shadow-[0_0_0_3px_rgb(47_125_58/0.18)]" aria-hidden="true" />
                   <span className="text-[15px]">{rule}</span>
                   <span className="col-start-2 font-mono text-[13px] text-muted-foreground sm:col-start-3">{val}</span>

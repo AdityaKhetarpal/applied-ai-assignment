@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ARC } from "@/lib/dial";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 
@@ -19,10 +20,10 @@ export default function NotFound() {
         <p className="mt-6 text-[15px] text-muted-foreground">Or see <Link className="underline underline-offset-4 hover:text-foreground" href="/method">how it judges</Link>, or tell <a className="underline underline-offset-4 hover:text-foreground" href="https://www.linkedin.com/in/adityakhetarpal">Aditya on LinkedIn</a>.</p>
       </div>
       <div className="rounded-2xl border bg-card p-6" aria-hidden="true">
-        <svg viewBox="0 0 120 80" className="mx-auto w-full max-w-[260px]">
-          <path d="M14 70 A48 48 0 1 1 106 70" fill="none" stroke="var(--border)" strokeWidth="8" strokeLinecap="round" />
-          <line x1="60" y1="58" x2="60" y2="14" stroke="var(--mark)" strokeWidth="3.2" strokeLinecap="round" transform="rotate(-120 60 58)" />
-          <circle cx="60" cy="58" r="5.5" fill="var(--foreground)" />
+        <svg viewBox="0 0 120 82" className="mx-auto w-full max-w-[260px]">
+          <path d={ARC} fill="none" stroke="var(--border)" strokeWidth="8" strokeLinecap="round" />
+          <line x1="60" y1="52" x2="60" y2="15" stroke="var(--mark)" strokeWidth="3.2" strokeLinecap="round" transform="rotate(-120 60 52)" />
+          <circle cx="60" cy="52" r="5.5" fill="var(--foreground)" />
         </svg>
         <div className="mt-4 grid grid-cols-2 gap-3 font-mono text-[13px]">
           <div className="rounded-lg bg-background p-3"><span className="text-muted-foreground">Shown first</span><br />no page</div>

@@ -18,6 +18,7 @@ const LINKS = [
 export default function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const onCases = path === "/cases";
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/85">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:px-8">
@@ -34,10 +35,12 @@ export default function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Button asChild className="ml-auto hidden h-11 rounded-full bg-mark px-5 text-foreground hover:bg-mark/85 sm:inline-flex lg:ml-2">
-          <Link href="/cases" aria-current={path === "/cases" ? "page" : undefined}>Read all 30 cases</Link>
-        </Button>
-        <Button variant="outline" size="icon" className="ml-auto size-11 bg-card sm:ml-0 lg:hidden" aria-expanded={open} aria-controls="mobile-nav"
+        {!onCases && (
+          <Button asChild className="ml-auto hidden h-11 rounded-full bg-mark px-5 text-foreground hover:bg-mark/85 sm:inline-flex lg:ml-2">
+            <Link href="/cases">Read all 30 cases</Link>
+          </Button>
+        )}
+        <Button variant="outline" size="icon" className={cn("ml-auto size-11 bg-card lg:hidden", !onCases && "sm:ml-0")} aria-expanded={open} aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
           {open ? <X /> : <Menu />}
         </Button>
@@ -49,9 +52,9 @@ export default function SiteHeader() {
               <Link href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b text-base transition-colors hover:text-muted-foreground">{l.label}</Link>
             </li>
           ))}
-          <li className="py-3 sm:hidden">
+          {!onCases && <li className="py-3 sm:hidden">
             <Button asChild className="h-12 w-full rounded-full bg-mark text-foreground hover:bg-mark/85"><Link href="/cases" onClick={() => setOpen(false)}>Read all 30 cases</Link></Button>
-          </li>
+          </li>}
         </ul>
       </nav>
     </header>
