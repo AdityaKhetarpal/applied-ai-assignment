@@ -9,6 +9,10 @@ Two independent projects that share one small LLM client (`common/`):
 | LLMs (Groq) | answers: `qwen/qwen3.8-27b` · answer judge: `openai/gpt-oss-20b` | generator: `qwen/qwen3.8-27b` · judge: `openai/gpt-oss-120b` |
 | Results | [`p1_rag/results/`](p1_rag/results) | [`p2_judge/results/report.md`](p2_judge/results/report.md) |
 
+**Websites** (one per problem, built from the committed results, no API calls):
+[cost-efficient-rag.vercel.app](https://cost-efficient-rag.vercel.app) ·
+[llm-judge-bias.vercel.app](https://llm-judge-bias.vercel.app)
+
 ## Repository layout
 
 ```
@@ -23,6 +27,8 @@ p2_judge/          judge/ (rubric, prompts, judge engine, suite loader, stats, C
 logs/llm_calls.jsonl   every LLM call: full request, raw response, tokens, latency (auditable + replayable)
 docs/              architecture diagrams (Graphviz source + PNG)
 tests/             offline unit tests (no API key, no model download)
+sites/             the two websites (Next.js): rag/ and judge/, plus export_data.py, which turns results/ and the
+                   call log into the JSON the sites read (python sites/export_data.py)
 ```
 
 ## Quick start (about 5 minutes)
