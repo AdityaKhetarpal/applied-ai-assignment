@@ -24,8 +24,10 @@ const DOT: Record<string, string> = {
   wrong: "border-branch-ink bg-branch-ink",
 };
 
-export default function Explorer() {
-  const [data, setData] = useState<Question[] | null>(null);
+export default function Explorer({ initial }: { initial: Question[] }) {
+  // the server sends every question without its passages; the full file (with passages) loads after the first paint
+  const [data, setData] = useState<Question[]>(initial);
+  const [full, setFull] = useState(false);
   const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [sel, setSel] = useState("q01");
@@ -36,26 +38,16 @@ export default function Explorer() {
     const read = () => { const h = location.hash.slice(1); if (/^[qu]\d\d$/.test(h)) setSel(h); };
     const t = setTimeout(read, 0);
     addEventListener("hashchange", read);
-    fetch("/data/questions.json").then((r) => r.json()).then(setData).catch(() => setFailed(true));
+    fetch("/data/questions.json").then((r) => r.json()).then((d: Question[]) => { setData(d); setFull(true); }).catch(() => setFailed(true));
     return () => { clearTimeout(t); removeEventListener("hashchange", read); };
   }, []);
 
   const list = useMemo(() => {
-    if (!data) return [];
     if (filter === "misses") return data.filter((q) => q.answerable && (q.refused || !q.correct));
     if (filter === "unanswerable") return data.filter((q) => !q.answerable);
     return data;
   }, [data, filter]);
 
-  if (failed) {
-    return (
-      <div className="rounded-[var(--radius)] border bg-card p-6">
-        <p className="text-[16px] font-semibold">The questions file didn’t load.</p>
-        <Button variant="outline" className="mt-3 h-11 rounded-full px-5 hover:bg-secondary" onClick={() => location.reload()}>Reload the page</Button>
-      </div>
-    );
-  }
-  if (!data) return <p className="rounded-[var(--radius)] border bg-card p-6 text-[16px] text-muted-foreground" role="status">Loading the 28 questions…</p>;
 
   const q = data.find((x) => x.id === sel) ?? data[0];
   const o = outcome(q);
@@ -139,6 +131,12 @@ export default function Explorer() {
         )}
 
         <h3 className="mt-8 text-[20px] font-extrabold">The five passages the model read</h3>
+        {!full && (failed ? (
+          <div className="mt-4 rounded-[var(--radius)] border bg-card p-6">
+            <p className="text-[16px] font-semibold">The passages didn’t load.</p>
+            <Button variant="outline" className="mt-3 h-11 rounded-full px-5 hover:bg-secondary" onClick={() => location.reload()}>Reload the page</Button>
+          </div>
+        ) : <p className="mt-4 rounded-[var(--radius)] border bg-card p-6 text-[16px] text-muted-foreground" role="status">Loading the five passages…</p>)}
         <ol className="relative mt-4 before:absolute before:top-5 before:bottom-5 before:left-[17px] before:w-[6px] before:rounded-full before:bg-mark">
           {q.passages.map((p) => {
             const isOpen = open === p.n;

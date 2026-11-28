@@ -19,7 +19,7 @@ export default function NotFound() {
         </div>
         <p className="mt-6 text-[15px] text-muted-foreground">Or see <Link className="underline underline-offset-4 hover:text-foreground" href="/method">how it judges</Link>, or tell <a className="underline underline-offset-4 hover:text-foreground" href="https://www.linkedin.com/in/adityakhetarpal">Aditya on LinkedIn</a>.</p>
       </div>
-      <div className="rounded-2xl border bg-card p-6" aria-hidden="true">
+      <div className="rounded-xl border bg-card p-6" aria-hidden="true">
         <svg viewBox="0 0 120 82" className="mx-auto w-full max-w-[260px]">
           <path d={ARC} fill="none" stroke="var(--border)" strokeWidth="8" strokeLinecap="round" />
           <line x1="60" y1="52" x2="60" y2="15" stroke="var(--mark)" strokeWidth="3.2" strokeLinecap="round" transform="rotate(-120 60 52)" />

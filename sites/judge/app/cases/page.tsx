@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "All 30 cases",
   description: "Every case in the core suite: the v1 and v2 answers, the naive and mitigated judges' verdicts in both orders with their reasons, and the rubric scores.",
   alternates: { canonical: "/cases" },
+  openGraph: { title: "All 30 cases · LLM-as-judge bias, measured", description: "Both answers to each task, every verdict in both orders with its reason, and the rubric scores.", url: "/cases", siteName: "LLM-as-judge bias, measured", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 export default function Cases() {

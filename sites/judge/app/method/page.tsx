@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "How it judges",
   description: "The five-criterion anchored rubric and pass rule, pairwise and pointwise judging, each bias and its fix, the models, token use, limits and how to run it.",
   alternates: { canonical: "/method" },
+  openGraph: { title: "How it judges · LLM-as-judge bias, measured", description: "The anchored five-criterion rubric, pairwise both-order judging, each bias and its mitigation, models, tokens and limits.", url: "/method", siteName: "LLM-as-judge bias, measured", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 const FIXES = [

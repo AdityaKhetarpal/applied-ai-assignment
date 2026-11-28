@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   motion,
   useInView,
+  useReducedMotion,
   type MotionProps,
   type UseInViewOptions,
   type Variants,
@@ -46,6 +47,8 @@ export function BlurFade({
 }: BlurFadeProps) {
   const ref = useRef(null)
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin })
+  // reduced motion: show the content at once, with no fade, blur or slide
+  const reduce = useReducedMotion()
   const isInView = !inView || inViewResult
   const defaultVariants: Variants = {
     hidden: {
@@ -74,8 +77,8 @@ export function BlurFade({
     <AnimatePresence>
       <motion.div
         ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        initial={reduce ? false : "hidden"}
+        animate={reduce || isInView ? "visible" : "hidden"}
         exit="hidden"
         variants={combinedVariants}
         transition={{

@@ -6,7 +6,7 @@ const COLS = [
   { h: "Results", links: [["/#biases", "Five biases"], ["/#labels", "Human labels"], ["/#ab", "Prompt A/B"], ["/#release", "Release gate"]] },
   { h: "Pages", links: [["/cases", "All 30 cases"], ["/method", "How it judges"]] },
   { h: "Code", links: [[REPO, "GitHub repo"], [`${REPO}/blob/main/logs/llm_calls.jsonl`, "Every LLM call"]] },
-  { h: "Elsewhere", links: [["https://cost-efficient-rag.vercel.app", "Cost-efficient RAG"], ["https://www.linkedin.com/in/adityakhetarpal", "Aditya on LinkedIn"]] },
+  { h: "Elsewhere", links: [["https://cost-efficient-rag.vercel.app", "Cost-efficient RAG"], ["https://adityakhetarpal.vercel.app", "Aditya’s portfolio"], ["https://www.linkedin.com/in/adityakhetarpal", "Aditya on LinkedIn"]] },
 ];
 
 export default function SiteFooter() {

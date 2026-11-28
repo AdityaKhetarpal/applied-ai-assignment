@@ -13,13 +13,18 @@ import { PROBE, REPO, S, pct, signTest, type Case } from "@/lib/data";
 
 const CASES = casesJson as unknown as Case[];
 
+const PERSON = {
+  "@type": "Person", "@id": "https://adityakhetarpal.vercel.app/#person", name: "Aditya Khetarpal", url: "https://adityakhetarpal.vercel.app",
+  sameAs: ["https://www.linkedin.com/in/adityakhetarpal", "https://github.com/AdityaKhetarpal", "https://x.com/0xAditya_k"],
+};
+
 const LD = {
   "@context": "https://schema.org", "@type": "SoftwareSourceCode",
   name: "LLM-as-judge pipeline with measured bias handling",
   description: "Suite in, structured verdicts out: an LLM judge grades a generator against an anchored rubric, judges every pair in both orders, and measures position, verbosity, sycophancy, score-clustering and self-enhancement bias before and after mitigation.",
   url: "https://llm-judge-bias.vercel.app", codeRepository: REPO, programmingLanguage: "Python",
   keywords: ["LLM-as-judge", "evaluation", "position bias", "verbosity bias", "Cohen's kappa", "A/B testing", "Groq"],
-  author: { "@type": "Person", name: "Aditya Khetarpal", url: "https://www.linkedin.com/in/adityakhetarpal" },
+  author: PERSON,
 };
 
 // a trap answer's opening, cut on a word, so it fits its readout whole
@@ -104,7 +109,7 @@ export default function Home() {
           <SectionHead id="labels" label="Gold set" title={`Agreed with all ${S.validation.n_items} human labels`}>
             <p>{S.validation.n_items} fixed answers, each labelled pass or fail by hand, including three kinds of trap. Kappa is agreement corrected for chance; 1.0 is perfect.</p>
           </SectionHead>
-          <div className="mt-8 grid gap-6 rounded-2xl bg-display p-5 text-display-foreground sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-10">
+          <div className="mt-8 grid gap-6 rounded-xl bg-display p-5 text-display-foreground sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-10">
             <div>
               <p className="font-mono text-[13px] text-display-muted">Cohen’s kappa against the labels</p>
               <div className="mt-4 space-y-5">
@@ -211,7 +216,7 @@ export default function Home() {
 
         {/* the close */}
         <section className="pt-16 sm:pt-24" aria-labelledby="close">
-          <div className="flex flex-col gap-6 rounded-2xl border bg-card p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-6 rounded-xl border bg-card p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
               <h2 id="close" className="text-balance text-[26px] font-semibold leading-tight tracking-[-0.03em] sm:text-[34px]">Every case, both orders, four verdicts</h2>
               <p className="mt-2 text-[16px] text-muted-foreground">Both answers to each of the 30 tasks, every verdict with its stated reason, and the mitigated judge’s rubric scores. All of it replays from the call log without an API key.</p>

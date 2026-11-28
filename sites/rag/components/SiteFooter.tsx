@@ -6,7 +6,7 @@ const COLS: { title: string; links: [string, string][] }[] = [
   { title: "On this site", links: [["/#line", "The line"], ["/#retrieval", "Retrieval"], ["/#refusals", "Refusals"], ["/#cost", "Cost"]] },
   { title: "Pages", links: [["/questions", "All 28 questions"], ["/method", "How it works"]] },
   { title: "Code", links: [[REPO, "GitHub repo"], [`${REPO}/tree/main/p1_rag`, "The RAG service"]] },
-  { title: "Elsewhere", links: [["https://llm-judge-bias.vercel.app", "LLM-as-judge pipeline"], ["https://www.linkedin.com/in/adityakhetarpal", "Aditya on LinkedIn"]] },
+  { title: "Elsewhere", links: [["https://llm-judge-bias.vercel.app", "LLM-as-judge pipeline"], ["https://adityakhetarpal.vercel.app", "Aditya’s portfolio"], ["https://www.linkedin.com/in/adityakhetarpal", "Aditya on LinkedIn"]] },
 ];
 
 export default function SiteFooter() {
@@ -15,10 +15,6 @@ export default function SiteFooter() {
       <div className="wrap grid gap-10 py-12 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <p className="flex items-center gap-2.5 text-[16px] font-bold"><Bullet />Cost-efficient RAG</p>
-          <p className="mt-3 max-w-[42ch] text-[15px] text-muted-foreground">
-            Question answering over 20 public AI documents on a LanceDB table inside the app, measured. Companion project:{" "}
-            <a href="https://llm-judge-bias.vercel.app" className="font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-mark-ink">the LLM-as-judge pipeline</a>.
-          </p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {COLS.map((c) => (

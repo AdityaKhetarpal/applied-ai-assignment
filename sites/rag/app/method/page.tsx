@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "How it works",
   description: "The pipeline from document to cited answer, the design choices and their defaults, how each metric is measured, the 20 documents, and the limits.",
   alternates: { canonical: "/method" },
+  openGraph: { title: "How it works · Cost-efficient RAG", description: "From document to cited answer: loading, chunking, embedding, LanceDB retrieval, refusals, and how each metric and cost is measured.", url: "/method", siteName: "Cost-efficient RAG", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
 };
 
 const STEPS = [

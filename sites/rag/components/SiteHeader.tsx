@@ -14,12 +14,16 @@ const LINKS = [
   { href: "/method", label: "How it works" },
 ];
 
-// The line bullet: a filled circle with the line letter, as on a station sign.
+// The mark: an R drawn as a route. The green line leaves its origin station and loops through the bowl;
+// the leg is the red branch line, the same grammar as the line map. Same drawing as app/icon.svg.
 export function Bullet({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cn("grid size-8 shrink-0 place-items-center rounded-full bg-mark text-[15px] font-extrabold leading-none text-white", className)}>
-      <span className="translate-y-[1px]">R</span>
-    </span>
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8 shrink-0", className)}>
+      <rect width="32" height="32" rx="7" fill="var(--foreground)" />
+      <path d="M10.5 25V8.5h6.2a4.8 4.8 0 0 1 0 9.6h-6.2" fill="none" stroke="var(--mark)" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16.4 18.1 22.4 24.4" stroke="var(--branch)" strokeWidth="3.6" strokeLinecap="round" />
+      <circle cx="10.5" cy="8.5" r="2.5" fill="#fff" />
+    </svg>
   );
 }
 

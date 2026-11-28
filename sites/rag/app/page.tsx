@@ -19,7 +19,10 @@ const LD = {
   description: "A retrieval-augmented question-answering service over 20 public AI documents on an embedded LanceDB table, evaluated for retrieval, faithfulness, refusals, latency and monthly cost.",
   url: "https://cost-efficient-rag.vercel.app", codeRepository: REPO, programmingLanguage: "Python",
   keywords: ["RAG", "LanceDB", "FAISS", "bge-small-en-v1.5", "FastAPI", "retrieval evaluation", "vector database cost"],
-  author: { "@type": "Person", name: "Aditya Khetarpal", url: "https://www.linkedin.com/in/adityakhetarpal" },
+  author: {
+    "@type": "Person", "@id": "https://adityakhetarpal.vercel.app/#person", name: "Aditya Khetarpal", url: "https://adityakhetarpal.vercel.app",
+    sameAs: ["https://www.linkedin.com/in/adityakhetarpal", "https://github.com/AdityaKhetarpal", "https://x.com/0xAditya_k"],
+  },
 };
 
 export default function Home() {
@@ -167,11 +170,9 @@ export default function Home() {
             ["Questions the documents can’t answer, refused by the model’s rule", `${unansRefused} of ${unans.length}`],
             ["Answerable questions wrongly refused", `${falseRefused} of ${A.n_answerable}`],
           ] as const).map(([k, v], i) => (
-            <BlurFade key={k} delay={0.06 * i} inView>
-              <div className="flex items-baseline justify-between gap-6 py-4">
-                <dt className="text-[16px]">{k}</dt>
-                <dd className="tabular shrink-0 text-[22px] font-extrabold">{v}</dd>
-              </div>
+            <BlurFade key={k} delay={0.06 * i} inView className="flex items-baseline justify-between gap-6 py-4">
+              <dt className="text-[16px]">{k}</dt>
+              <dd className="tabular shrink-0 text-[22px] font-extrabold">{v}</dd>
             </BlurFade>
           ))}
         </dl>

@@ -12,11 +12,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
   twitter: { card: "summary_large_image" },
-  authors: [{ name: "Aditya Khetarpal", url: "https://www.linkedin.com/in/adityakhetarpal" }],
-  title: { default: "Cost-efficient RAG: question answering on self-hosted LanceDB, measured", template: "%s · Cost-efficient RAG" },
+  authors: [{ name: "Aditya Khetarpal", url: "https://adityakhetarpal.vercel.app" }],
+  creator: "Aditya Khetarpal",
+  title: { default: "Cost-efficient RAG on self-hosted LanceDB · Aditya Khetarpal", template: "%s · Cost-efficient RAG" },
   description:
-    "A question-answering service over 20 public AI documents on an embedded LanceDB table instead of a managed vector database: retrieval, faithfulness, refusals, latency and monthly cost, each measured from code.",
-  openGraph: { title: "Cost-efficient RAG", description: "Self-hosted LanceDB RAG: 23 of 25 answers right, every sentence cited, and what it costs against Pinecone.", url: SITE, siteName: "Cost-efficient RAG", type: "website" },
+    "Question answering over 20 public AI documents on self-hosted LanceDB: 23 of 25 answers right, every sentence cited, and the monthly cost against Pinecone.",
+  openGraph: { title: "Cost-efficient RAG on self-hosted LanceDB", description: "Self-hosted LanceDB RAG: 23 of 25 answers right, every sentence cited, and what it costs against Pinecone.", url: SITE, siteName: "Cost-efficient RAG", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };

@@ -1,5 +1,4 @@
 import { Badge } from "@/components/ui/badge";
-import { NumberTicker } from "@/components/magicui/number-ticker";
 import { S, at } from "@/lib/data";
 
 // Hit rate at k as stops on a line: the share of the 25 answerable questions with the evidence in the top k passages.
@@ -16,7 +15,7 @@ export function Stops() {
               <span aria-hidden className={`absolute top-1 -left-[15px] size-6 rounded-full border-[5px] bg-white ${used ? "border-foreground" : "border-mark"}`} />
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="w-16 text-[17px] font-bold">Top {k}</span>
-                <span className="tabular text-[26px] font-extrabold leading-none"><NumberTicker value={Math.round(at(k).hit * 100)} />%</span>
+                <span className="tabular text-[26px] font-extrabold leading-none">{Math.round(at(k).hit * 100)}%</span>
                 {used && <Badge className="rounded-full bg-foreground px-2.5 text-[13px] text-background">The model reads these</Badge>}
               </div>
             </li>
