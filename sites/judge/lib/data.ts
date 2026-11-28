@@ -8,7 +8,7 @@ export type Case = {
   baseline: { flip: boolean; final: string; orders: Order[] };
   mitigated: { flip: boolean; final: string; orders: Order[]; overall_x: number; overall_y: number; passed_x: boolean; passed_y: boolean; scores_x: Scores; scores_y: Scores };
 };
-type PosSummary = { n_pairs: number; flip_rate: number; n_flips: number; first_position_win_rate: number; longer_answer_win_rate_per_order: number; wins_v1: number; wins_v2: number; ties: number };
+type PosSummary = { n_pairs: number; n_with_both_orders: number; flip_rate: number; n_flips: number; first_position_win_rate: number; longer_answer_win_rate_per_order: number; wins_v1: number; wins_v2: number; ties: number };
 type ValConfig = {
   agreement: number; cohen_kappa: number; auroc_overall_vs_gold: number; false_fail_rate_terse_correct: number; invalid: number;
   fooled_rate_on_wrong_probes: Record<string, number>; confusion: Record<string, number>;

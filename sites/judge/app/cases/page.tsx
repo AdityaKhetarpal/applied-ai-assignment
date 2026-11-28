@@ -11,15 +11,14 @@ export const metadata: Metadata = {
 
 export default function Cases() {
   return (
-    <div className="wrap">
-      <section className="page-head">
-        <h1 className="title">All 30 cases</h1>
-        <p className="sub">
-          False premises, facts, formatting instructions, maths, reasoning, summaries, extraction, tone and safety. For each: the answers from both prompt
-          versions, the verdict each judge gave in each order with its stated reason, and the fixed judge&apos;s scores.
-        </p>
-      </section>
-      <CaseBrowser cases={casesJson as unknown as Case[]} />
+    <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-14">
+      <p className="label">Core suite</p>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[48px]">All 30 cases</h1>
+      <p className="mt-4 max-w-[62ch] text-pretty text-[17px] leading-relaxed">
+        False premises, facts, formatting instructions, maths, reasoning, summaries, extraction, tone and safety. For each: both prompt versions’ answers,
+        every verdict in each order with its stated reason, and the fixed judge’s scores.
+      </p>
+      <div className="mt-8"><CaseBrowser cases={casesJson as unknown as Case[]} /></div>
     </div>
   );
 }
