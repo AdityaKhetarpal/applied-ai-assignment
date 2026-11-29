@@ -37,7 +37,7 @@ export default function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="wrap py-5 text-[13px] text-muted-foreground">
-          © 2026 Aditya Khetarpal · Corpus: 20 public documents pinned to commit SHAs, under their upstream licences (MIT, Apache-2.0, CC-BY-4.0 and others, listed on How it works).
+          © 2026 Aditya Khetarpal ⋅ Corpus: 20 public documents pinned to commit SHAs, under their upstream licences (MIT, Apache-2.0, CC-BY-4.0 and others, listed on How it works).
           Every model call is in the call log.
         </p>
       </div>

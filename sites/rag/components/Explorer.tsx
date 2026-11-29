@@ -107,7 +107,7 @@ export default function Explorer({ initial }: { initial: Question[] }) {
 
       <article ref={detail} aria-live="polite" className="min-w-0 scroll-mt-24">
         <p className="flex items-center gap-2 text-[14px] font-semibold"><span aria-hidden className={cn("size-4 rounded-full border-[4px]", DOT[o.key])} />{o.text}</p>
-        <h2 className="mt-2 text-[26px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[32px]">{q.question}</h2>
+        <h2 className="mt-2 text-[23px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[32px]">{q.question}</h2>
 
         <div className="mt-5 rounded-[var(--radius)] bg-foreground p-5 text-background">
           <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/70">Answer</p>

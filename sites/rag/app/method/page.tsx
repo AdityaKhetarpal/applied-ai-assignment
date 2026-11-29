@@ -97,7 +97,7 @@ export default function Method() {
           {S.corpus.map((d) => (
             <li key={d.id} className="py-3">
               <a href={`https://github.com/${d.repo}/blob/${d.sha}/${d.path}`} className="text-[15px] font-semibold underline-offset-4 hover:text-mark-ink hover:underline">{d.title}</a>
-              <p className="text-[13px] text-muted-foreground">{d.topic} · {d.licence}</p>
+              <p className="text-[13px] text-muted-foreground">{d.topic} ⋅ {d.licence}</p>
             </li>
           ))}
         </ul>

@@ -10,7 +10,7 @@ export function Interval() {
   const LO = -0.5, HI = 1.1, f = (v: number) => (v - LO) / (HI - LO);
   const sign = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
   return (
-    <svg className="block h-[176px] w-full overflow-visible" role="img"
+    <svg className="block h-[140px] w-full overflow-visible" role="img"
       aria-label={rows.map((r) => `${r.name}: ${sign(r.j.qwen_minus_gptoss)}, 95% interval ${r.j.qwen_minus_gptoss_95ci[0].toFixed(2)} to ${r.j.qwen_minus_gptoss_95ci[1].toFixed(2)}`).join("; ")}>
       {rows.map((r, i) => {
         const y = 30 + i * 62, [a, b] = r.j.qwen_minus_gptoss_95ci;
@@ -24,8 +24,9 @@ export function Interval() {
           </g>
         );
       })}
-      <text x={p(f(0))} y="168" fontSize="12" fill="var(--muted-foreground)" textAnchor="middle" fontFamily="var(--font-mono)">0</text>
-      <text x={p(f(1))} y="168" fontSize="12" fill="var(--muted-foreground)" textAnchor="middle" fontFamily="var(--font-mono)">+1 point</text>
+      <text x={p(f(0))} y="136" fontSize="12" fill="var(--muted-foreground)" textAnchor="middle" fontFamily="var(--font-mono)">0</text>
+      <rect x={p(f(1))} y="112" width="1.5" height="8" fill="var(--muted-foreground)" />
+      <text x={p(f(1))} y="136" fontSize="12" fill="var(--muted-foreground)" textAnchor="end" fontFamily="var(--font-mono)">+1 point</text>
     </svg>
   );
 }

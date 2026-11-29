@@ -81,11 +81,11 @@ export default function Home() {
           vector database. It answered <b>{right} of {ans.length}</b> questions right with a citation for every sentence, and refused all {unans.length} that
           its documents couldn’t answer. The times on the line are question 18, as it ran.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild className="h-12 rounded-full px-6 text-[15px] font-semibold transition-transform hover:-translate-y-px hover:bg-primary/85 active:translate-y-0">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild className="h-12 w-full rounded-full px-6 sm:w-auto text-[15px] font-semibold transition-transform hover:-translate-y-px hover:bg-primary/85 active:translate-y-0">
             <Link href="/questions">Read all 28 questions</Link>
           </Button>
-          <Button asChild variant="outline" className="h-12 rounded-full px-6 text-[15px] font-semibold hover:bg-secondary">
+          <Button asChild variant="outline" className="h-12 w-full rounded-full px-6 text-[15px] font-semibold hover:bg-secondary sm:w-auto">
             <Link href="/method">See how it works</Link>
           </Button>
         </div>
@@ -264,11 +264,11 @@ export default function Home() {
           <p className="max-w-[56ch] text-[18px] leading-relaxed">
             Every number on this page is read from the repo’s results files, and every model call is in the call log, so the evaluation replays without an API key.
           </p>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Button asChild className="h-12 rounded-full bg-mark px-6 text-[15px] font-bold text-foreground hover:bg-[#2cc184]">
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button asChild className="h-12 w-full rounded-full bg-mark sm:w-auto px-6 text-[15px] font-bold text-foreground hover:bg-[#2cc184]">
               <Link href="/questions">Read all 28 questions <ArrowRight aria-hidden /></Link>
             </Button>
-            <Button asChild variant="outline" className="h-12 rounded-full border-white/40 bg-transparent px-6 text-[15px] font-semibold text-background hover:bg-white/10 hover:text-background">
+            <Button asChild variant="outline" className="h-12 w-full rounded-full border-white/40 sm:w-auto bg-transparent px-6 text-[15px] font-semibold text-background hover:bg-white/10 hover:text-background">
               <a href={REPO}>Code on GitHub</a>
             </Button>
           </div>

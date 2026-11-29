@@ -1,6 +1,11 @@
 import type { Passage } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
+// For display only: drop Markdown syntax the source documents carry (code fences, inline backticks, bold markers,
+// "##" headings), which reads as noise and which Overpass draws over the next letter. Offsets and lengths use the raw text.
+export const tidy = (s: string) =>
+  s.replace(/```[A-Za-z0-9_+-]*\s?/g, "").replace(/`/g, "").replace(/\*\*/g, "").replace(/(^|\s)#{2,6}\s/g, "$1");
+
 // Passage text with the hand-labelled evidence marked. With `around`, only a window of text near the first
 // evidence span is shown, so a 2,000-character chunk fits on screen.
 export default function PassageText({ p, around, className }: { p: Passage; around?: number; className?: string }) {
@@ -23,11 +28,11 @@ export default function PassageText({ p, around, className }: { p: Passage; arou
   spans.forEach(([s, e], k) => {
     const a = Math.max(s, i), b = Math.min(e, to);
     if (b <= a) return;
-    if (a > i) parts.push(t.slice(i, a));
-    parts.push(<mark key={k} className="ev">{t.slice(a, b)}</mark>);
+    if (a > i) parts.push(tidy(t.slice(i, a)));
+    parts.push(<mark key={k} className="ev">{tidy(t.slice(a, b))}</mark>);
     i = b;
   });
-  if (i < to) parts.push(t.slice(i, to));
+  if (i < to) parts.push(tidy(t.slice(i, to)));
   return (
     <p className={cn("text-[15px] leading-relaxed [overflow-wrap:anywhere]", className)}>
       {from > 0 && "… "}
@@ -48,7 +53,7 @@ export function CitedText({ text, prefix, active }: { text: string; prefix: stri
         const n = +m[1];
         return (
           <a key={i} href={`#${prefix}-p${n}`} aria-label={`Source passage ${n}`}
-            className={cn("mx-0.5 inline-grid size-[1.45em] translate-y-[-0.08em] place-items-center rounded-full border-2 border-mark-ink align-middle text-[0.72em] font-extrabold leading-none text-mark-ink no-underline transition-colors hover:bg-mark-ink hover:text-white",
+            className={cn("relative mx-0.5 inline-grid size-[1.45em] after:absolute after:-inset-2 after:content-[''] translate-y-[-0.08em] place-items-center rounded-full border-2 border-mark-ink align-middle text-[0.72em] font-extrabold leading-none text-mark-ink no-underline transition-colors hover:bg-mark-ink hover:text-white",
               active === n && "bg-mark-ink text-white")}>
             {n}
           </a>

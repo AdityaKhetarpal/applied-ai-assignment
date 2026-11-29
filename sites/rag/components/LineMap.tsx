@@ -59,7 +59,7 @@ export default function LineMap({ stations, label }: { stations: Station[]; labe
                 {s.branch && (
                   <p className="mt-2 flex items-start gap-2.5 text-[14px]">
                     <span aria-hidden className="mt-[8px] h-[5px] w-6 shrink-0 rounded-full bg-branch" />
-                    <span><b className="tabular">{s.branch.n}</b> · {s.branch.label}</span>
+                    <span><b className="tabular">{s.branch.n}</b> ⋅ {s.branch.label}</span>
                   </p>
                 )}
               </BlurFade>

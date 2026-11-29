@@ -87,3 +87,6 @@ mark.ev { background: var(--evidence); color: inherit; border-radius: 3px; paddi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Overpass Mono turns "ff" and similar pairs into ligatures, which misreads file names like offtopic_probe.json */
+code, kbd, pre, .font-mono { font-variant-ligatures: none; }

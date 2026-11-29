@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import PassageText, { CitedText } from "@/components/PassageText";
+import PassageText, { CitedText, tidy } from "@/components/PassageText";
 import { ms, type Question } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +42,7 @@ export default function RideAlong({ q, nChunks }: { q: Question; nChunks: number
                     <span>{p.title}{p.page ? `, page ${p.page}` : ""}</span>
                     {isCited && <Badge className="rounded-full bg-mark-ink px-2 text-white">cited</Badge>}
                   </p>
-                  {isCited ? <PassageText p={p} around={170} className="mt-1" /> : <p className="mt-1 line-clamp-2 text-[15px] leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{p.text.slice(0, 220)}</p>}
+                  {isCited ? <PassageText p={p} around={170} className="mt-1" /> : <p className="mt-1 line-clamp-2 text-[15px] leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{tidy(p.text.slice(0, 220))}</p>}
                 </div>
               </BlurFade>
             </li>

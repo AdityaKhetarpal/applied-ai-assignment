@@ -36,13 +36,13 @@ const X = (v: number) => `${(((v - LO) / (HI - LO)) * 100).toFixed(2)}%`;
 // Plain HTML positioned in percent, so it keeps full-size labels at any width.
 export function GateStrip() {
   const min = S.answers.min_score;
-  const rows: { label: string; vals: number[]; kind: "ans" | "near" | "off" }[] = [
-    { label: `On-topic, answerable (${S.top1_scores.answerable.length})`, vals: S.top1_scores.answerable.map((r) => r.top1), kind: "ans" },
-    { label: `On-topic, but the documents don’t say (${S.top1_scores.unanswerable.length})`, vals: S.top1_scores.unanswerable.map((r) => r.top1), kind: "near" },
-    { label: `Off-topic (${S.offtopic.rows.length})`, vals: S.offtopic.rows.map((r) => r.top1_score), kind: "off" },
+  const rows: { label: string; short: string; vals: number[]; kind: "ans" | "near" | "off" }[] = [
+    { label: `On-topic, answerable (${S.top1_scores.answerable.length})`, short: `Answerable (${S.top1_scores.answerable.length})`, vals: S.top1_scores.answerable.map((r) => r.top1), kind: "ans" },
+    { label: `On-topic, but the documents don’t say (${S.top1_scores.unanswerable.length})`, short: `Documents don’t say (${S.top1_scores.unanswerable.length})`, vals: S.top1_scores.unanswerable.map((r) => r.top1), kind: "near" },
+    { label: `Off-topic (${S.offtopic.rows.length})`, short: `Off-topic (${S.offtopic.rows.length})`, vals: S.offtopic.rows.map((r) => r.top1_score), kind: "off" },
   ];
   const line = { ans: "bg-mark", near: "bg-foreground", off: "bg-branch" } as const;
-  const dot = { ans: "size-3.5 border-[3px] border-foreground", near: "size-4 border-4 border-foreground", off: "size-4 border-4 border-branch-ink" } as const;
+  const dot = { ans: "size-2.5 border-2 border-foreground sm:size-3.5 sm:border-[3px]", near: "size-3 border-[3px] border-foreground sm:size-4 sm:border-4", off: "size-3 border-[3px] border-branch-ink sm:size-4 sm:border-4" } as const;
   return (
     <figure>
       <figcaption className="text-[15px] text-muted-foreground">How close the best passage was to each question (cosine similarity of the top match)</figcaption>
@@ -56,7 +56,9 @@ export function GateStrip() {
             const lo = Math.min(...r.vals), hi = Math.max(...r.vals);
             return (
               <li key={r.label} role="img" aria-label={`${r.label}: best-match scores from ${lo.toFixed(2)} to ${hi.toFixed(2)}`}>
-                <p aria-hidden className={`text-[14px] font-semibold ${r.kind === "off" ? "pl-2" : ""}`} style={r.kind === "off" ? undefined : { paddingLeft: `calc(${X(min)} + 0.75rem)` }}>{r.label}</p>
+                <p aria-hidden className="text-[14px] font-semibold" style={{ paddingLeft: r.kind === "off" ? "0.5rem" : `calc(${X(min)} + 0.75rem)` }}>
+                  <span className="sm:hidden">{r.short}</span><span className="hidden sm:inline">{r.label}</span>
+                </p>
                 <div aria-hidden className="relative mt-2 h-5">
                   <span className={`absolute top-1/2 h-[5px] -translate-y-1/2 rounded-full ${line[r.kind]}`}
                     style={{ left: `calc(${X(lo)} - 8px)`, width: `calc(${X(hi)} - ${X(lo)} + 16px)` }} />
@@ -69,7 +71,7 @@ export function GateStrip() {
           })}
         </ul>
         <div aria-hidden className="absolute right-0 bottom-0 left-0 h-5">
-          {[0.5, 0.7, 0.8, 0.9].map((t) => (
+          {[0.5, 0.6, 0.7, 0.8, 0.9].map((t) => (
             <span key={t} className={`tabular absolute text-[12px] text-muted-foreground ${t === 0.9 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: X(t) }}>{t.toFixed(1)}</span>
           ))}
         </div>
