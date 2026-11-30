@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/#line", label: "The line" },
-  { href: "/#retrieval", label: "Retrieval" },
-  { href: "/#refusals", label: "Refusals" },
+  { href: "/#line", label: "Overview" },
+  { href: "/#results", label: "Results" },
   { href: "/#cost", label: "Cost" },
-  { href: "/method", label: "How it works" },
+  { href: "/#next", label: "Next steps" },
+  { href: "/method", label: "How I built it" },
 ];
 
 // The mark: an R drawn as a route. The green line leaves its origin station and loops through the bowl;

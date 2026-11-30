@@ -54,7 +54,7 @@ export const docTitle = (id: string | null) => S.corpus.find((d) => d.id === id)
 
 // What happened to one question, in plain words. The four outcomes are the only ones in the evaluation.
 export function outcome(q: Pick<Question, "answerable" | "refused" | "correct">) {
-  if (!q.answerable) return q.refused ? { key: "refused-ok", text: "Said it couldn't answer, correctly" } : { key: "wrong", text: "Answered a question it couldn't" };
-  if (q.refused) return { key: "missed", text: "Said it couldn't answer: the passage wasn't retrieved" };
-  return q.correct ? { key: "right", text: "Right, with citations" } : { key: "wrong", text: "Faithful to the passage, but not the gold answer" };
+  if (!q.answerable) return q.refused ? { key: "refused-ok", text: "Said it's not in the documents, correctly" } : { key: "wrong", text: "Answered a question it couldn't" };
+  if (q.refused) return { key: "missed", text: "Said it couldn't find it: the search missed the passage" };
+  return q.correct ? { key: "right", text: "Right, with sources" } : { key: "wrong", text: "Matches the passage, but not the expected answer" };
 }

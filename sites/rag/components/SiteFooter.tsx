@@ -3,10 +3,10 @@ import { Bullet } from "@/components/SiteHeader";
 import { REPO } from "@/lib/data";
 
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "On this site", links: [["/#line", "The line"], ["/#retrieval", "Retrieval"], ["/#refusals", "Refusals"], ["/#cost", "Cost"]] },
-  { title: "Pages", links: [["/questions", "All 28 questions"], ["/method", "How it works"]] },
-  { title: "Code", links: [[REPO, "GitHub repo"], [`${REPO}/tree/main/p1_rag`, "The RAG service"]] },
-  { title: "Elsewhere", links: [["https://llm-judge-bias.vercel.app", "LLM-as-judge pipeline"], ["https://adityakhetarpal.vercel.app", "Aditya’s portfolio"], ["https://www.linkedin.com/in/adityakhetarpal", "Aditya on LinkedIn"]] },
+  { title: "On this site", links: [["/#line", "Overview"], ["/#results", "Results"], ["/#cost", "Cost"], ["/#next", "Next steps"]] },
+  { title: "Pages", links: [["/questions", "All 28 questions"], ["/method", "How I built it"]] },
+  { title: "Code", links: [[REPO, "GitHub repo"], [`${REPO}/tree/main/p1_rag`, "The RAG code"]] },
+  { title: "Elsewhere", links: [["https://llm-judge-bias.vercel.app", "My LLM-as-judge project"], ["https://adityakhetarpal.vercel.app", "Aditya’s portfolio"], ["https://www.linkedin.com/in/adityakhetarpal", "Aditya on LinkedIn"]] },
 ];
 
 export default function SiteFooter() {
@@ -37,8 +37,7 @@ export default function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="wrap py-5 text-[13px] text-muted-foreground">
-          © 2026 Aditya Khetarpal ⋅ Corpus: 20 public documents pinned to commit SHAs, under their upstream licences (MIT, Apache-2.0, CC-BY-4.0 and others, listed on How it works).
-          Every model call is in the call log.
+          © 2026 Aditya Khetarpal ⋅ Built on 20 public documents, each under its own licence (listed on How I built it).
         </p>
       </div>
     </footer>

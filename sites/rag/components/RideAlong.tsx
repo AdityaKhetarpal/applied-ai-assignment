@@ -1,19 +1,19 @@
 import { Badge } from "@/components/ui/badge";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import PassageText, { CitedText, tidy } from "@/components/PassageText";
-import { ms, type Question } from "@/lib/data";
+import { type Question } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-// One real question as it ran: the five passages retrieval handed the model, in rank order, then the cited answer.
-export default function RideAlong({ q, nChunks }: { q: Question; nChunks: number }) {
+// One real question as it ran: the five passages the search found, in order, then the answer with its source.
+export default function RideAlong({ q }: { q: Question }) {
   const cited = Number(/\[(\d+)\]/.exec(q.answer)?.[1] ?? 0);
   return (
     <div className="grid gap-8 lg:grid-cols-[0.9fr_1.3fr] lg:gap-12">
       <div>
-        <p className="label">Question {Number(q.id.slice(1))} of the evaluation</p>
+        <p className="label">Question {Number(q.id.slice(1))} of 28</p>
         <p className="mt-3 text-[24px] font-bold leading-snug tracking-[-0.01em] sm:text-[28px]">{q.question}</p>
         <p className="mt-4 text-[15px] text-muted-foreground">
-          Embedding the question took {ms(q.latency_ms.embed_ms)}, searching {nChunks} passages {ms(q.latency_ms.retrieve_ms)}, and writing the answer {ms(q.latency_ms.llm_ms)}.
+          The answer is in passage {cited}, so the AI used that one and cited it. The number in brackets links to it.
         </p>
         <div className="mt-6 rounded-[var(--radius)] bg-foreground p-5 text-background">
           <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/70">Answer</p>
@@ -21,12 +21,12 @@ export default function RideAlong({ q, nChunks }: { q: Question; nChunks: number
             <CitedText text={q.answer} prefix="ride" />
           </p>
           <p className="mt-3 text-[14px] text-white/75">
-            The judge model found {q.claims_supported} of {q.claims_total} claims supported by the cited passage. Gold answer: “{q.gold}”.
+            A second AI model checked the answer against the passage and found it backed up. The answer I expected: “{q.gold}”.
           </p>
         </div>
       </div>
 
-      <ol aria-label="The five passages retrieval returned, best match first" className="relative before:absolute before:top-5 before:bottom-5 before:left-[17px] before:w-[6px] before:rounded-full before:bg-mark">
+      <ol aria-label="The five passages the search found, best match first" className="relative before:absolute before:top-5 before:bottom-5 before:left-[17px] before:w-[6px] before:rounded-full before:bg-mark">
         {q.passages.map((p, i) => {
           const isCited = p.n === cited;
           return (

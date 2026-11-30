@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import PassageText, { CitedText } from "@/components/PassageText";
-import { ms, outcome, type Question } from "@/lib/data";
+import { outcome, type Question } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const FILTERS = [
   ["all", "All 28"],
-  ["misses", "Misses"],
-  ["unanswerable", "Unanswerable"],
+  ["misses", "Got wrong"],
+  ["unanswerable", "Not in the docs"],
 ] as const;
 type Filter = (typeof FILTERS)[number][0];
 
@@ -98,10 +98,10 @@ export default function Explorer({ initial }: { initial: Question[] }) {
           </ScrollArea>
         )}
         <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground" aria-label="Key">
-          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 rounded-full border-[3px]", DOT.right)} />Right, cited</li>
-          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 rounded-full border-[3px]", DOT["refused-ok"])} />Refused, correctly</li>
-          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 rounded-full border-[3px]", DOT.missed)} />Refused, wrongly</li>
-          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 rounded-full border-[3px]", DOT.wrong)} />Not the gold answer</li>
+          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 shrink-0 rounded-full border-[3px]", DOT.right)} />Right, with sources</li>
+          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 shrink-0 rounded-full border-[3px]", DOT["refused-ok"])} />Said “not in the documents”, correctly</li>
+          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 shrink-0 rounded-full border-[3px]", DOT.missed)} />Missed the passage</li>
+          <li className="flex items-center gap-2"><span aria-hidden className={cn("size-3.5 shrink-0 rounded-full border-[3px]", DOT.wrong)} />Not the expected answer</li>
         </ul>
       </div>
 
@@ -112,25 +112,23 @@ export default function Explorer({ initial }: { initial: Question[] }) {
         <div className="mt-5 rounded-[var(--radius)] bg-foreground p-5 text-background">
           <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-white/70">Answer</p>
           <p className="mt-2 text-[18px] leading-snug [overflow-wrap:anywhere] [&_a]:border-[#7ee0b4] [&_a]:text-[#7ee0b4] [&_a:hover]:bg-[#7ee0b4] [&_a:hover]:text-foreground">
-            {q.answer === "NO_ANSWER" ? "NO_ANSWER: the model said the passages don’t contain the answer." : <CitedText text={q.answer} prefix="ex" />}
+            {q.answer === "NO_ANSWER" ? "The AI said the passages don’t contain the answer." : <CitedText text={q.answer} prefix="ex" />}
           </p>
         </div>
 
         <dl className="mt-5 divide-y border-y text-[15px]">
-          <div className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4"><dt className="font-semibold">Gold answer</dt><dd>{q.answerable ? q.gold : "None: the documents don’t contain it."}</dd></div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4"><dt className="font-semibold">Expected answer</dt><dd>{q.answerable ? q.gold : "None: the documents don’t contain it."}</dd></div>
           {q.judge_rationale && (
-            <div className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4"><dt className="font-semibold">Judge model</dt><dd>
-              {q.claims_supported} of {q.claims_total} claims supported, relevance {q.relevance} of 5, {q.correct ? "correct" : "not correct"} against the gold answer. “{q.judge_rationale}”
+            <div className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4"><dt className="font-semibold">Checker’s note</dt><dd>
+              {q.correct ? "Right" : "Not right"} compared with the expected answer. “{q.judge_rationale}”
             </dd></div>
           )}
-          <div className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4"><dt className="font-semibold">Best match</dt><dd>cosine similarity <span className="tabular">{q.top_score.toFixed(3)}</span> (the refusal threshold is 0.60)</dd></div>
-          <div className="grid gap-1 py-3 sm:grid-cols-[150px_1fr] sm:gap-4"><dt className="font-semibold">Time</dt><dd className="tabular">embed {ms(q.latency_ms.embed_ms)}, search {ms(q.latency_ms.retrieve_ms)}, model {ms(q.latency_ms.llm_ms)}; {q.tokens.total.toLocaleString("en-US")} tokens</dd></div>
         </dl>
         {q.answerable && q.evidence.length > 0 && (
-          <p className="mt-4 text-[15px]">Labelled evidence: <mark className="ev">{q.evidence[0].quote}</mark></p>
+          <p className="mt-4 text-[15px]">The sentence that answers it: <mark className="ev">{q.evidence[0].quote}</mark></p>
         )}
 
-        <h3 className="mt-8 text-[20px] font-extrabold">The five passages the model read</h3>
+        <h3 className="mt-8 text-[20px] font-extrabold">The five passages the AI read</h3>
         {!full && (failed ? (
           <div className="mt-4 rounded-[var(--radius)] border bg-card p-6">
             <p className="text-[16px] font-semibold">The passages didn’t load.</p>
@@ -160,11 +158,6 @@ export default function Explorer({ initial }: { initial: Question[] }) {
             );
           })}
         </ol>
-        {q.call_id && (
-          <p className="mt-5 text-[13px] text-muted-foreground [overflow-wrap:anywhere]">
-            Call <code className="font-mono">{q.call_id}</code> in <code className="font-mono">logs/llm_calls.jsonl</code> holds the full prompt and raw response.
-          </p>
-        )}
       </article>
     </div>
   );

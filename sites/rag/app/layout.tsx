@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   creator: "Aditya Khetarpal",
   title: { default: "Cost-efficient RAG on self-hosted LanceDB · Aditya Khetarpal", template: "%s · Cost-efficient RAG" },
   description:
-    "Question answering over 20 public AI documents on self-hosted LanceDB: 23 of 25 answers right, every sentence cited, and the monthly cost against Pinecone.",
-  openGraph: { title: "Cost-efficient RAG on self-hosted LanceDB", description: "Self-hosted LanceDB RAG: 23 of 25 answers right, every sentence cited, and what it costs against Pinecone.", url: SITE, siteName: "Cost-efficient RAG", type: "website" },
+    "A RAG project by Aditya Khetarpal: a tool that answers questions about 20 AI documents with sources, using free LanceDB instead of a paid database. 23 of 25 answers right.",
+  openGraph: { title: "Cost-efficient RAG on self-hosted LanceDB", description: "Answers with sources, without a paid database: 23 of 25 right, and what it costs next to Pinecone.", url: SITE, siteName: "Cost-efficient RAG", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };

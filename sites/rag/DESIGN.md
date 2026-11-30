@@ -39,8 +39,12 @@ station, and refusals leave on the red branch. Tokens live in `app/globals.css`;
 - Every figure must match `public/data/summary.json` / `questions.json` (exported from `p1_rag/results`) and
   `p1_rag/README.md`.
 - No take-home or "Problem 1" wording anywhere on the site.
+- Plain language, first person ("I built", "I checked"). Write for a recruiter, not a reviewer: every number on the
+  page should be one Aditya can explain in a sentence. Name a tool once with a plain gloss (LanceDB, "a free
+  open-source library"); don't show metric names such as MRR, recall@k, p95, cosine similarity or IVF_PQ. The
+  detail stays in `p1_rag/results/` for anyone who wants it.
 
 ## Pages and metadata
 - Each page sets its own `title`, `description`, canonical and `openGraph` (title, description, url, siteName, type and
   `images: /opengraph-image`). A page-level `openGraph` replaces the layout's, so always include the image.
-- `/questions` renders every question, answer and verdict on the server; only the passages load in the browser.
+- `/questions` renders every question, answer and checker's note on the server; only the passages load in the browser.
