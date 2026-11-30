@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import LineMap, { type Station } from "@/components/LineMap";
+import DriftLines from "@/components/DriftLines";
 import RideAlong from "@/components/RideAlong";
 import questionsJson from "@/public/data/questions.json";
 import { REPO, S, at, pct, usd, type Question } from "@/lib/data";
@@ -79,21 +80,31 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
 
-      {/* Overview */}
-      <section id="line" className="wrap scroll-mt-24 pt-10 sm:pt-16">
-        <p className="label flex items-center gap-2"><span aria-hidden className="size-2.5 rounded-full bg-mark" />A RAG project by Aditya Khetarpal</p>
-        <h1 className="mt-3 max-w-[18ch] text-balance text-[42px] font-extrabold leading-[1] tracking-[-0.03em] sm:text-[64px]">Answers with sources, without a paid database</h1>
-        <div className="mt-6 max-w-[62ch] space-y-4 text-[18px] leading-relaxed sm:text-[19px]">
-          <p>
-            I built a tool that answers questions about {S.n_docs} public AI documents. It first finds the passages that match the question, then an AI model
-            writes the answer from those passages only and shows where each sentence came from. That is what RAG means: look things up first, then answer.
-          </p>
-          <p>
-            The search index lives inside the app using LanceDB, a free open-source library, instead of a paid service like Pinecone. That is the
-            “cost-efficient” part.
-          </p>
+      {/* Overview: a centred card over slowly drifting lines */}
+      <section id="line" className="relative scroll-mt-24 overflow-hidden">
+        <DriftLines />
+        <div className="wrap relative py-14 sm:py-24">
+          <div className="mx-auto flex max-w-[760px] flex-col items-center gap-5 rounded-[var(--radius)] bg-background/90 px-6 py-10 text-center sm:px-12">
+            <p className="label">A RAG project by Aditya Khetarpal</p>
+            <h1 className="text-balance text-[40px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[60px]">Answers with sources, without a paid database</h1>
+            <p className="max-w-[54ch] text-[17px] leading-relaxed sm:text-[18px]">
+              I built a tool that answers questions about {S.n_docs} public AI documents. It looks things up first, then answers, and shows where each sentence
+              came from. That’s what RAG means. It runs on LanceDB, a free open-source library, instead of a paid service like Pinecone.
+            </p>
+            <div className="mt-1 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+              <Button asChild className="h-12 w-full rounded-full px-6 sm:w-auto text-[15px] font-semibold transition-transform hover:-translate-y-px hover:bg-primary/85 active:translate-y-0">
+                <Link href="/questions">See all {Q.length} questions</Link>
+              </Button>
+              <Button asChild variant="outline" className="h-12 w-full rounded-full bg-background px-6 text-[15px] font-semibold hover:bg-secondary sm:w-auto">
+                <Link href="/method">How I built it</Link>
+              </Button>
+            </div>
+          </div>
         </div>
-        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border bg-border lg:grid-cols-4">
+      </section>
+
+      <section className="wrap" aria-label="Headline results">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border bg-border lg:grid-cols-4">
           {headline.map(([v, k]) => (
             <div key={k} className="bg-background p-4 sm:p-5">
               <dd className="tabular text-[28px] font-extrabold leading-none sm:text-[34px]">{v}</dd>
@@ -101,14 +112,6 @@ export default function Home() {
             </div>
           ))}
         </dl>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button asChild className="h-12 w-full rounded-full px-6 sm:w-auto text-[15px] font-semibold transition-transform hover:-translate-y-px hover:bg-primary/85 active:translate-y-0">
-            <Link href="/questions">See all {Q.length} questions</Link>
-          </Button>
-          <Button asChild variant="outline" className="h-12 w-full rounded-full px-6 text-[15px] font-semibold hover:bg-secondary sm:w-auto">
-            <Link href="/method">How I built it</Link>
-          </Button>
-        </div>
 
         <h2 className="mt-16 text-[26px] font-extrabold tracking-[-0.02em] sm:text-[32px]">What happens to a question</h2>
         <p className="mt-2 max-w-[66ch] text-[16px] text-muted-foreground">

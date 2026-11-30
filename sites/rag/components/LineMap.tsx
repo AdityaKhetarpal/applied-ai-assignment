@@ -1,13 +1,19 @@
 "use client";
+import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 export type Station = { name: string; sub: string; t?: string; end?: boolean; branch?: { label: string; n: string; empty?: boolean } };
 
+const noop = () => () => {};
+
 // The pipeline as a transit line. Desktop: one horizontal line with branch lines dropping to their termini.
 // Phones and tablets: the line runs down the page, like the line diagram over a train door.
 export default function LineMap({ stations, label }: { stations: Station[]; label: string }) {
   const reduce = useReducedMotion();
+  // The moving train is added only after the page loads in the browser, so the server HTML and the first browser
+  // render match even when the visitor has reduced motion turned on.
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
   const W = 1040, Y = 70, x0 = 30, x1 = W - 30;
   const step = (x1 - x0) / (stations.length - 1);
   return (
@@ -15,7 +21,7 @@ export default function LineMap({ stations, label }: { stations: Station[]; labe
       <div className="hidden lg:block">
         <svg viewBox={`0 0 ${W} 290`} className="w-full overflow-visible" role="img" aria-label={label}>
           <line x1={x0} y1={Y} x2={x1} y2={Y} stroke="var(--mark)" strokeWidth="12" strokeLinecap="round" />
-          {!reduce && (
+          {mounted && !reduce && (
             <motion.rect y={Y - 7} width="34" height="14" rx="7" fill="var(--foreground)"
               initial={{ x: x0 - 17 }} animate={{ x: [x0 - 17, x1 - 17] }} transition={{ duration: 6, repeat: Infinity, repeatDelay: 1.4, ease: "easeInOut" }} />
           )}

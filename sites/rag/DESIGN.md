@@ -33,6 +33,8 @@ station, and refusals leave on the red branch. Tokens live in `app/globals.css`;
 
 ## Motion
 - Motion follows the route (stations and passages fading in along the line) and respects `prefers-reduced-motion`.
+- The home hero sits on drifting lines (`components/DriftLines.tsx`): 12 faint green waves and one bold one sliding slowly
+  left behind a centred white card. Plain SVG and CSS (`.drift` in `globals.css`), stopped under reduced motion.
 - Numbers are rendered as final values in the HTML: no count-up tickers.
 
 ## Words

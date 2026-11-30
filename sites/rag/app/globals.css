@@ -84,8 +84,13 @@
 /* Hand-labelled evidence inside a passage */
 mark.ev { background: var(--evidence); color: inherit; border-radius: 3px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
+/* Hero background lines (components/DriftLines.tsx): each path slides left by half its length, then repeats */
+@keyframes drift { to { transform: translateX(-1280px); } }
+.drift { animation: drift 24s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .drift { animation: none !important; }
 }
 
 /* Overpass Mono turns "ff" and similar pairs into ligatures, which misreads file names like offtopic_probe.json */
