@@ -1,4 +1,4 @@
-# Problem 2 - LLM-as-judge results
+# LLM-as-judge results
 
 ## A/B comparison (generator prompt v1 vs v2)
 
@@ -62,7 +62,7 @@ By category (v2 wins / v1 wins / ties): false_premise 1/0/2; factual 0/0/5; inst
 
 Family-preference gap (Qwen judge's gap minus GPT-OSS judge's gap): 0.271 points.
 
-## Cost tracking: every live Problem-2 call in logs/llm_calls.jsonl
+## Cost tracking: every live LLM-as-judge call in logs/llm_calls.jsonl
 
 Includes development calls and one abandoned generation run (600-token cap, replaced by 1,200).
 

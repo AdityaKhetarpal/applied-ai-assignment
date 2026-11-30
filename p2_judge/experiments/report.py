@@ -21,7 +21,7 @@ def _f(x, nd=3):
 
 
 def write_report() -> str:
-    L = ["# Problem 2 - LLM-as-judge results", ""]
+    L = ["# LLM-as-judge results", ""]
     val, ab, pos, verb, se, rt = (_load(n) for n in
                                   ("validation", "ab_comparison", "position_baseline", "verbosity", "self_enhancement", "retest"))
     if ab:
@@ -114,7 +114,7 @@ def write_report() -> str:
             a[0] += 1
             a[1] += int(r["usage"].get("prompt_tokens", 0))
             a[2] += int(r["usage"].get("completion_tokens", 0))
-        L += ["", "## Cost tracking: every live Problem-2 call in logs/llm_calls.jsonl", "",
+        L += ["", "## Cost tracking: every live LLM-as-judge call in logs/llm_calls.jsonl", "",
               "Includes development calls and one abandoned generation run (600-token cap, replaced by 1,200).", "",
               "| role | model | calls | prompt tokens | completion tokens |", "|---|---|---|---|---|"]
         for (role, model), (n, pt, ct) in sorted(agg.items()):

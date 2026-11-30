@@ -37,7 +37,7 @@ def write(path: Path, obj) -> None:
 CALLS = [json.loads(line) for line in (ROOT / "logs" / "llm_calls.jsonl").read_text().splitlines() if line.strip()]
 
 
-# ---------------------------------------------------------------- Problem 1: RAG
+# ---------------------------------------------------------------- Cost-efficient RAG
 def passages_from_call(user_msg: str) -> tuple[str, list[dict]]:
     """The generator's user message holds 'Passages:\n[1] (source: Title, p.N)\ntext ... Question: ...'."""
     body, _, question = user_msg.rpartition("\n\nQuestion:")
@@ -119,13 +119,13 @@ def export_rag() -> None:
     write(RAG_OUT / "summary.json", summary)
 
 
-# ---------------------------------------------------------------- Problem 2: LLM-as-judge
+# ---------------------------------------------------------------- LLM-as-judge
 def words(s: str | None) -> int:
     return len((s or "").split())
 
 
 def p2_call_totals() -> list[dict]:
-    """Every Problem-2 call in the call log, by role and model (the same table as results/report.md)."""
+    """Every LLM-as-judge call in the call log, by role and model (the same table as results/report.md)."""
     roles = ("generator", "alt_generator", "judge", "judge_same_family", "judge_alt_family")
     tot: dict[tuple, dict] = {}
     for c in CALLS:

@@ -1,4 +1,4 @@
-"""Problem 2 command line (run from p2_judge/).
+"""LLM-as-judge command line (run from p2_judge/).
 
   # suite in -> structured verdicts + suite report out (pointwise, reference-based)
   python -m judge.cli run --suite suites/core_suite.yaml --gen-config v2 --out results/run_core_v2.json

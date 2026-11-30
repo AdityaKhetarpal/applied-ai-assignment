@@ -1,29 +1,25 @@
 digraph P1 {
-  rankdir=TB; nodesep=0.3; ranksep=0.3;
-  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F4E79", fontname="Helvetica", fontsize=11];
-  edge [color="#1F4E79", fontname="Helvetica", fontsize=9];
-  subgraph cluster_ing { label="Ingestion  (python -m rag.cli ingest  /  POST /ingest)"; fontname="Helvetica-Bold"; fontsize=11; color="#9AA4AF"; style=dashed;
-    src [label="Corpus folder\nPDF (pypdf) · HTML (BeautifulSoup)\nMD (regex clean-up)"];
-    chk [label="Idempotency check\ndoc_hash + chunk_cfg\nunchanged → skip"];
-    chunk [label="Sentence-aware chunker\n500 tokens / 75 overlap\n(bge tokenizer, char offsets kept)"];
-    emb1 [label="Embed passages\nBAAI/bge-small-en-v1.5\n384-d, L2-normalised"];
-    lance [label="LanceDB table (on disk)\nvector + metadata:\ndoc_id, doc_type, topic, page,\nchar_start/end, doc_hash\nmerge_insert on chunk_id", fillcolor="#D5E2EE"];
-    src -> chk -> chunk -> emb1 -> lance;
+  rankdir=TB; nodesep=0.35; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F4E79", fontname="Helvetica", fontsize=12];
+  edge [color="#1F4E79", fontname="Helvetica", fontsize=10];
+  subgraph cluster_ing { label="Once, when I load the documents"; fontname="Helvetica-Bold"; fontsize=12; color="#9AA4AF"; style=dashed;
+    src [label="1. Collect\n20 public AI documents\n(PDF, web pages, Markdown)"];
+    chunk [label="2. Clean and split\npieces of about 500 tokens"];
+    emb1 [label="3. Turn into numbers\na small free model (bge-small)"];
+    lance [label="4. Store\none LanceDB table inside the app", fillcolor="#D5E2EE"];
+    src -> chunk -> emb1 -> lance;
   }
-  subgraph cluster_q { label="Query  (POST /query  ·  rag.cli query)"; fontname="Helvetica-Bold"; fontsize=11; color="#9AA4AF"; style=dashed;
-    q [label="Question\n+ k + metadata filter\n(doc_type / topic / doc_id)"];
-    emb2 [label="Embed query\n(bge instruction prefix)"];
-    search [label="Top-k cosine search\nprefilter WHERE ...", fillcolor="#D5E2EE"];
-    gate [label="top-1 score ≥ MIN_SCORE?", shape=diamond, fillcolor="#FFF4D6"];
-    llm [label="Grounded prompt\nnumbered passages [1..k]\nQwen3.8-27B (Groq)"];
-    noans [label="Model said NO_ANSWER?", shape=diamond, fillcolor="#FFF4D6"];
-    cite [label="Parse + validate citations\n→ answer with [n] → chunk/doc/page", fillcolor="#E3F1E3"];
-    refuse [label="Refusal:\n\"couldn't find the answer\"\n(no LLM call on gate)", fillcolor="#F8E1E1"];
-    logq [label="Per-query log (JSON line)\nlatency per stage, n_chunks,\ntokens, refusal reason", shape=note, fillcolor="#FFFFFF"];
-    q -> emb2 -> search -> gate;
-    gate -> llm [label="yes"]; gate -> refuse [label="no"];
-    llm -> noans; noans -> refuse [label="yes"]; noans -> cite [label="no"];
-    cite -> logq [style=dotted]; refuse -> logq [style=dotted];
+  subgraph cluster_q { label="Every question"; fontname="Helvetica-Bold"; fontsize=12; color="#9AA4AF"; style=dashed;
+    q [label="Question"];
+    search [label="5. Search\nturn the question into numbers,\nfind the 5 closest pieces", fillcolor="#D5E2EE"];
+    gate [label="Is the best match\nclose enough?", shape=diamond, fillcolor="#FFF4D6"];
+    llm [label="6. Answer\nthe AI reads the 5 pieces"];
+    found [label="Is the answer\nin the pieces?", shape=diamond, fillcolor="#FFF4D6"];
+    cite [label="Answer with sources\na piece number after every sentence", fillcolor="#E3F1E3"];
+    refuse [label="\"I couldn't find that\nin the documents\"", fillcolor="#F8E1E1"];
+    q -> search -> gate;
+    gate -> llm [label="yes"]; gate -> refuse [label="no, AI not called"];
+    llm -> found; found -> cite [label="yes"]; found -> refuse [label="no"];
   }
   lance -> search [style=dashed, label="same table"];
 }

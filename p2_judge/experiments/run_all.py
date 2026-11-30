@@ -1,4 +1,4 @@
-"""Run every Problem-2 experiment and write results/ (JSON per step + report.md).
+"""Run every LLM-as-judge experiment and write results/ (JSON per step + report.md).
 
 Steps (ordered by priority, each saved as soon as it finishes, all LLM calls cached/logged):
   1. judge validation   : 24 gold-labelled responses, baseline vs mitigated judge

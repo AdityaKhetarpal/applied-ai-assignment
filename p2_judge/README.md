@@ -1,4 +1,4 @@
-# Problem 2: LLM-as-judge pipeline with measured bias handling
+# LLM-as-judge pipeline with measured bias handling
 
 Suite in, structured verdicts out. The judge (`openai/gpt-oss-120b`, OpenAI family) grades a generator
 (`qwen/qwen3.8-27b`, Alibaba Qwen family) against an explicit rubric. Every known judge bias is named,
